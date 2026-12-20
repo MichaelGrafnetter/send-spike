@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <title>Starfleet badge</title>
+  <defs>
+    <linearGradient id="plate" x2="0" y2="1">
+      <stop stop-color="#d3e0d6"/><stop offset="1" stop-color="#a7aab3"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#plate)" d="M0 0h64v64H0z"/>
+  <ellipse cx="32" cy="37" rx="26" ry="15" transform="rotate(-12 32 37)"
+           fill="#b5a363" stroke="#898564" stroke-width="1.5"/>
+  <path fill="#9b9eb6" stroke="#535379" stroke-width="2.5" stroke-linejoin="round"
+        d="M29 8q2-4 4-1c8 11 13 28 19 47q1 4-2 2L35 45q-3-3-6 0L16 56q-4 3-3-2C16 39 21 22 29 8Z"/>
+</svg>

@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <title>Spiked iron ball</title>
+  <defs>
+    <!-- Lit from the upper left: a periwinkle glow that falls off to indigo well before the far edge. -->
+    <radialGradient id="iron" gradientUnits="userSpaceOnUse" cx="28" cy="29.5" r="26.5">
+      <stop stop-color="#9a9df8"/>
+      <stop offset=".2" stop-color="#8b8df1"/>
+      <stop offset=".35" stop-color="#7476da"/>
+      <stop offset=".44" stop-color="#514fb8"/>
+      <stop offset=".54" stop-color="#37349f"/>
+      <stop offset=".68" stop-color="#231f87"/>
+      <stop offset="1" stop-color="#1a1679"/>
+    </radialGradient>
+  </defs>
+  <path fill="#959bf1" d="M0 0h64v64H0z"/>
+  <!-- Twenty-six cones point along the faces, edges and corners of a cube. These lean away, so the ball hides their roots. -->
+  <g>
+    <path fill="#17137a" d="M50.1 51.5L42.9 50.2L43.2 50.1L43.9 49.5L44.9 48.6L46 47.5L47.2 46.3L48.1 45.3L48.6 44.6L48.8 44.3Z"/>
+    <path fill="#17137a" d="M32 59L27.8 53L28.1 53.1L29 53.2ZM32 59L30.4 53.3L32 53.3L33.6 53.3L35 53.2L35.9 53.1L36.2 53Z"/>
+    <path fill="#2a2593" d="M32 59L29 53.2L30.4 53.3Z"/>
+    <path fill="#17137a" d="M57.6 33.4L51.6 37.7L51.6 37.3L51.7 36.4L51.7 35.1L51.7 33.5ZM57.6 33.4L51.6 29.6L51.5 29.3Z"/>
+    <path fill="#2a2593" d="M57.6 33.4L51.7 33.5L51.7 31.8L51.6 30.5L51.6 29.6Z"/>
+    <path fill="#17137a" d="M13.9 51.6L19.3 48.5L20.2 49.5L20.9 50.1L21.2 50.3Z"/>
+    <path fill="#2a2593" d="M13.9 51.6L15.2 44.4L15.4 44.6L16 45.3L17 46.3L18.1 47.4L19.3 48.5Z"/>
+  </g>
+  <circle cx="32" cy="33.5" r="20" fill="url(#iron)"/>
+  <!-- The shadow each nearer cone throws on the ball. -->
+  <g fill="#17137a" opacity=".6">
+    <ellipse cx="44.8" cy="46.7" rx="2.5" ry="4.8" transform="rotate(45.8 44.8 46.7)"/>
+    <ellipse cx="22.2" cy="46.8" rx="2.7" ry="4.8" transform="rotate(132 22.2 46.8)"/>
+    <ellipse cx="44.8" cy="24.2" rx="2.9" ry="4.8" transform="rotate(-42 44.8 24.2)"/>
+    <ellipse cx="22.2" cy="24.3" rx="3.1" ry="4.8" transform="rotate(-136.2 22.2 24.3)"/>
+    <ellipse cx="33.6" cy="49.5" rx="3.2" ry="4.8" transform="rotate(88.1 33.6 49.5)"/>
+    <ellipse cx="47.4" cy="35.6" rx="3.3" ry="4.8" transform="rotate(3.7 47.4 35.6)"/>
+    <ellipse cx="19.8" cy="35.7" rx="3.5" ry="4.8" transform="rotate(175.7 19.8 35.7)"/>
+    <ellipse cx="33.6" cy="21.9" rx="3.6" ry="4.8" transform="rotate(-87.8 33.6 21.9)"/>
+    <ellipse cx="33.8" cy="36.1" rx="4.8" ry="4.8" transform="rotate(63.4 33.8 36.1)"/>
+  </g>
+  <!-- The cones that lean towards the viewer, farthest first. Each is banded from shadow to glint. -->
+  <g>
+    <path fill="#17137a" d="M50.1 15.4L48.8 22.6L48.5 22.4L47.9 21.8L46.9 20.9Z"/>
+    <path fill="#2a2593" d="M50.1 15.4L46.9 20.9L45.7 19.7L44.6 18.6ZM50.1 15.4L43 17L42.8 16.7Z"/>
+    <path fill="#4c47bf" d="M50.1 15.4L44.6 18.6L43.7 17.6L43 17Z"/>
+    <path fill="#17137a" d="M6.4 33.6L12.6 36.5L12.5 37.4L12.5 37.7Z"/>
+    <path fill="#2a2593" d="M6.4 33.6L12.6 33.5L12.6 35.2L12.6 36.5Z"/>
+    <path fill="#4c47bf" d="M6.4 33.6L12.4 29.3L12.5 29.7L12.6 30.6L12.6 31.9L12.6 33.5Z"/>
+    <path fill="#17137a" d="M32 8L36.2 14L35.9 14.1L35 14.2Z"/>
+    <path fill="#2a2593" d="M32 8L35 14.2L33.6 14.3L32 14.3Z"/>
+    <path fill="#4c47bf" d="M32 8L32 14.3L30.4 14.3L29 14.2L28.1 14.1L27.8 14Z"/>
+    <path fill="#2a2593" d="M13.9 15.5L21.1 16.8L21 17.1L20.4 17.8ZM13.9 15.5L16.2 22L15.5 22.6L15.2 22.7Z"/>
+    <path fill="#4c47bf" d="M13.9 15.5L20.4 17.8L19.5 18.8L18.4 20L17.3 21.1L16.2 22Z"/>
+    <path fill="#17137a" d="M47.3 49.2L41.5 48.8L40.7 48.4L40.3 47.6L40.5 46.5ZM47.3 49.2L44.7 42.4L45.9 42.2L46.7 42.6L47 43.4Z"/>
+    <path fill="#2a2593" d="M47.3 49.2L40.5 46.5L41.1 45.2ZM47.3 49.2L43.4 43L44.7 42.4Z"/>
+    <path fill="#4c47bf" d="M47.3 49.2L41.1 45.2L42.2 44L43.4 43Z"/>
+    <path fill="#17137a" d="M17.7 49.3L23.7 45.1L24.4 46.3L24.6 47.5L24.2 48.4L23.4 48.8Z"/>
+    <path fill="#2a2593" d="M17.7 49.3L17.6 43.6L18 42.8ZM17.7 49.3L22.7 43.8L23.7 45.1Z"/>
+    <path fill="#4c47bf" d="M17.7 49.3L18 42.8L18.8 42.3L20 42.4Z"/>
+    <path fill="#7d7de6" d="M17.7 49.3L21.4 42.9L22.7 43.8Z"/>
+    <path fill="#bcbfff" d="M17.7 49.3L20 42.4L21.4 42.9Z"/>
+    <path fill="#17137a" d="M47.3 19.8L47 25.2L46.5 26.1L45.6 26.5L44.3 26.4L43 25.7Z"/>
+    <path fill="#2a2593" d="M47.3 19.8L43 25.7L41.8 24.7ZM47.3 19.8L40.9 19.9L41.8 19.5Z"/>
+    <path fill="#4c47bf" d="M47.3 19.8L40.4 20.8L40.9 19.9Z"/>
+    <path fill="#7d7de6" d="M47.3 19.8L40.4 22L40.4 20.8Z"/>
+    <path fill="#bcbfff" d="M47.3 19.8L41.8 24.7L40.9 23.3L40.4 22Z"/>
+    <path fill="#2a2593" d="M17.7 19.8L21.8 19.6L23.1 19.5L24 20L24.5 21L24.5 22.2L24 23.6L23 24.9L21.8 25.9L20.4 26.5L19.2 26.6L18.2 26.1L17.7 25.1L17.7 23.9Z"/>
+    <path fill="#17137a" d="M32.6 52.8L29.6 50.3L28.6 49.4L28.3 48.4ZM32.6 52.8L35.4 46.2L36.3 47.1L36.7 48.1L36.4 49.2L35.5 50.1Z"/>
+    <path fill="#2a2593" d="M32.6 52.8L28.3 48.4L28.6 47.3L29.5 46.4ZM32.6 52.8L34 45.7L35.4 46.2Z"/>
+    <path fill="#4c47bf" d="M32.6 52.8L32.4 45.5L34 45.7Z"/>
+    <path fill="#7d7de6" d="M32.6 52.8L29.5 46.4L30.8 45.8Z"/>
+    <path fill="#bcbfff" d="M32.6 52.8L30.8 45.8L32.4 45.5Z"/>
+    <path fill="#17137a" d="M50.7 34.7L48.1 37.5L47.1 38.4L46 38.6L45 38.2L44.1 37.3ZM50.7 34.7L47.6 30.6L48.5 31.6Z"/>
+    <path fill="#2a2593" d="M50.7 34.7L44.1 37.3L43.6 35.9ZM50.7 34.7L45.5 30.5L46.6 30.2L47.6 30.6Z"/>
+    <path fill="#4c47bf" d="M50.7 34.7L43.6 35.9L43.4 34.2ZM50.7 34.7L44.5 31.3L45.5 30.5Z"/>
+    <path fill="#bcbfff" d="M50.7 34.7L43.4 34.2L43.8 32.7L44.5 31.3Z"/>
+    <path fill="#17137a" d="M14.5 34.8L21.6 35.9L21 37.3L20.1 38.3L19 38.7L17.8 38.5L16.7 37.6Z"/>
+    <path fill="#2a2593" d="M14.5 34.8L16.3 31.7L17.2 30.7ZM14.5 34.8L20.6 31.4L21.4 32.7L21.7 34.3L21.6 35.9Z"/>
+    <path fill="#4c47bf" d="M14.5 34.8L17.2 30.7L18.4 30.3L19.5 30.5L20.6 31.4Z"/>
+    <path fill="#17137a" d="M32.6 16.7L35.5 18.5L36.4 19.6L36.7 20.8L36.3 22L35.4 23L34 23.7Z"/>
+    <path fill="#2a2593" d="M32.6 16.7L34 23.7L32.4 23.8L30.8 23.5L29.4 22.8Z"/>
+    <path fill="#4c47bf" d="M32.6 16.7L29.4 22.8L28.6 21.7L28.3 20.5L28.7 19.3L29.6 18.3Z"/>
+    <path fill="#17137a" d="M32.9 35.3L36.4 33L36.9 34.6L36.7 36.2L35.9 37.6L34.6 38.6L33 39L31.4 38.8L29.9 38Z"/>
+    <path fill="#2a2593" d="M32.9 35.3L32.4 30.7L34 30.9L35.4 31.7L36.4 33ZM32.9 35.3L29.9 38L28.9 36.7L28.5 35.2Z"/>
+    <path fill="#4c47bf" d="M32.9 35.3L28.5 35.2L28.7 33.5L29.5 32.1L30.8 31.1L32.4 30.7Z"/>
+  </g>
+</svg>

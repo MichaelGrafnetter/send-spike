@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="414" height="132" viewBox="0 0 414 132">
+  <title>Lock screen prompt</title>
+  <!-- Frame of the prompt on the lock screen. It is the command prompt of trace-prompt.svg in grey steel,
+       and a little narrower. The animation adds the portrait and the two lines of text. -->
+  <defs>
+    <!-- The glow reaches the left border and fades out before the text column. -->
+    <radialGradient id="glow" gradientUnits="userSpaceOnUse" cx="38" cy="66" r="90" fx="61" fy="66">
+      <stop offset="0" stop-color="#587a94"/>
+      <stop offset=".4" stop-color="#3b566b"/>
+      <stop offset=".7" stop-color="#22343f"/>
+      <stop offset="1" stop-color="#0e0e11"/>
+    </radialGradient>
+  </defs>
+  <!-- Steel bevel lit from the top left. Its four sides meet in mitred corners: bottom, top, left, right. -->
+  <rect width="414" height="132" fill="#5f7789"/>
+  <path fill="#8ea6b3" d="M0 0h414l-7 7H7Z"/>
+  <path fill="#7b97a6" d="M0 0l7 7v118l-7 7Z"/>
+  <path fill="#34495a" d="M414 0v132l-7-7V7Z"/>
+  <rect x="7" y="7" width="400" height="118" fill="#0e0e11"/>
+  <rect x="7" y="7" width="121" height="118" fill="url(#glow)"/>
+</svg>

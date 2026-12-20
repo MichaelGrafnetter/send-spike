@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="480" viewBox="0 0 640 480">
+  <title>Lock screen</title>
+  <!-- Backdrop of the lock screen, after the film's password screen. The animation adds the labels,
+       the coordinates, the prompt, and the pin-up. It opens as a satellite tracker, with the earth
+       of orbit-tracker.svg on the left, and covers the tracker's frames when the pin-up comes. -->
+  <rect width="640" height="480" fill="#0b0b0e"/>
+  <g fill="#1c7355">
+    <!-- The line that separates the pin-up from the rest ends at the top edge of the lower panel. -->
+    <rect x="385" width="4" height="353"/>
+    <rect y="349" width="389" height="4"/>
+    <!-- The lower panel: the line under the action label, then the dividers before and after the coordinates. -->
+    <rect y="388" width="132" height="4"/>
+    <rect x="132" y="353" width="4" height="127"/>
+    <rect x="350" y="353" width="4" height="127"/>
+    <!-- Each column of coordinates has a line down its left side, and each cell a line along its top:
+         first the longitudes, then the latitudes. -->
+    <rect x="144" y="380" width="3" height="72"/>
+    <rect x="144" y="380" width="97" height="3"/>
+    <rect x="144" y="404" width="97" height="3"/>
+    <rect x="144" y="428" width="97" height="3"/>
+    <rect x="245" y="380" width="3" height="72"/>
+    <rect x="245" y="380" width="97" height="3"/>
+    <rect x="245" y="404" width="97" height="3"/>
+    <rect x="245" y="428" width="97" height="3"/>
+    <!-- The satellite tracker's part, all of it to the right of the dividing line, where the animation covers it:
+         the rest of the top edge of the lower panel, and a line under the cut-off captions. -->
+    <rect x="389" y="349" width="251" height="4"/>
+    <rect x="389" y="21" width="251" height="3"/>
+  </g>
+  <!-- The tracker's large display, and under it the box of the tracking notice. -->
+  <g fill="none" stroke="#1c7355" stroke-width="3">
+    <rect x="403.5" y="36.5" width="227" height="224"/>
+    <rect x="403.5" y="273.5" width="227" height="64"/>
+  </g>
+</svg>

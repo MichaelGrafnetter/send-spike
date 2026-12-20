@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="430" height="132" viewBox="0 0 430 132">
+  <title>Unauthorized access alert</title>
+  <!-- Amber panel that covers the command prompt. The animation adds the blinking text. -->
+  <defs>
+    <linearGradient id="face" gradientUnits="userSpaceOnUse" x1="0" y1="7" x2="0" y2="125">
+      <stop offset="0" stop-color="#edbc68"/>
+      <stop offset="1" stop-color="#cc944b"/>
+    </linearGradient>
+  </defs>
+  <!-- Bevel lit from the top left. Its four sides meet in mitred corners: bottom, top, left, right. -->
+  <rect width="430" height="132" fill="#8f633c"/>
+  <path fill="#dccbee" d="M0 0h430l-7 7H7Z"/>
+  <path fill="#ad98dc" d="M0 0l7 7v118l-7 7Z"/>
+  <path fill="#684630" d="M430 0v132l-7-7V7Z"/>
+  <rect x="7" y="7" width="416" height="118" fill="url(#face)"/>
+</svg>

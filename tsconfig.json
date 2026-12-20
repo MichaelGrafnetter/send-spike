@@ -1,0 +1,16 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "lib": ["ES2023", "DOM"],
+    "module": "preserve",
+    "moduleResolution": "bundler",
+    "moduleDetection": "legacy",
+    "paths": {
+      "pixi.js": ["./node_modules/pixi.js"]
+    },
+    "strict": true,
+    "noEmit": true,
+    "types": []
+  },
+  "files": ["src/send-spike.ts", "src/spikeframes.ts", "src/gifenc.d.ts"]
+}

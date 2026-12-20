@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="316" height="110" viewBox="0 0 316 110">
+  <title>FBI reply box</title>
+  <!-- Text box under the FBI card. The animation types the reply into it. -->
+  <!-- Steel bevel lit from the top left, as on the command prompt: bottom, top, left, right. -->
+  <rect width="316" height="110" fill="#6682b4"/>
+  <path fill="#8ea6d6" d="M0 0h316l-7 7H7Z"/>
+  <path fill="#7b93c8" d="M0 0l7 7v96l-7 7Z"/>
+  <path fill="#4f6798" d="M316 0v110l-7-7V7Z"/>
+  <rect x="7" y="7" width="302" height="96" fill="#0d1a1c"/>
+</svg>

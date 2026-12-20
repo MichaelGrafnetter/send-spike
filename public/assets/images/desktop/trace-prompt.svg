@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="430" height="132" viewBox="0 0 430 132">
+  <title>Command prompt</title>
+  <!-- Frame of the command prompt. The animation adds the portrait, the typed lines, and the chevron. -->
+  <defs>
+    <linearGradient id="top" x2="0" y2="1">
+      <stop stop-color="#8aa7ae"/>
+      <stop offset=".45" stop-color="#7596ac"/>
+      <stop offset="1" stop-color="#5a768e"/>
+    </linearGradient>
+    <linearGradient id="left">
+      <stop stop-color="#567ca0"/>
+      <stop offset=".42" stop-color="#7799bb"/>
+      <stop offset="1" stop-color="#486486"/>
+    </linearGradient>
+    <linearGradient id="right">
+      <stop stop-color="#293b48"/>
+      <stop offset=".62" stop-color="#455e70"/>
+      <stop offset="1" stop-color="#334c58"/>
+    </linearGradient>
+    <linearGradient id="bottom" x2="0" y2="1">
+      <stop stop-color="#526a8b"/>
+      <stop offset=".68" stop-color="#6b86ac"/>
+      <stop offset="1" stop-color="#738ab0"/>
+    </linearGradient>
+    <!-- The violet glow is behind Boris and falls off into the dark green glass. -->
+    <radialGradient id="glow" gradientUnits="userSpaceOnUse" cx="61" cy="65" r="99" fx="69" fy="65">
+      <stop stop-color="#65639f"/>
+      <stop offset=".43" stop-color="#454a87"/>
+      <stop offset=".71" stop-color="#273860"/>
+      <stop offset="1" stop-color="#071717" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <!-- The four bevel faces meet at the corners. The right edge is in shadow. -->
+  <rect width="430" height="132" fill="#071717"/>
+  <path fill="url(#top)" d="M0 0h430l-7 7H7Z"/>
+  <path fill="url(#left)" d="M0 0l7 7v118l-7 7Z"/>
+  <path fill="url(#right)" d="M430 0v132l-7-7V7Z"/>
+  <path fill="url(#bottom)" d="M0 132l7-7h416l7 7Z"/>
+  <rect x="7" y="7" width="153" height="118" fill="url(#glow)"/>
+</svg>

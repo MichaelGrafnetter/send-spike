@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <title>Green, snake-eyed brute in a blue mask, baring its fangs and gripping an axe</title>
+  <!-- Traced over two film frames of this cube face, turned upright and straightened. The frames only give blurred
+       patches of colour: what each patch depicts (the axe, the earring, the shoulder plate) is a reading of them. -->
+  <path fill="#453fa8" d="M0 0h64v64H0z"/>
+  <path fill="#5a52bd" d="M38 0h26v24q-8 2-14-3Z"/>
+  <!-- The pale corner the head stands out against, thinning to a rim along the top edge. -->
+  <path fill="#eef3da" d="M0 0h46l-9 4-23 8-5 12-9 4Z"/>
+  <path fill="#241b6b" d="M0 28q5 5 11 5.5 4 3 5.5 8L11 64H0Z"/>
+  <path fill="#2c1d5c" d="M12 64q2-8 8-13h26l4 13Z"/>
+
+  <!-- The mask's knot and tails, blown out behind the head. -->
+  <path fill="#aab4ff" d="M47.5 10q1.5-5.5 4.5-8.7 2 .3 3.3 2-2.3 3.2-3 9.2ZM51 11.5q5.5-.8 7.8-8.7 2.7.5 4.7 2.7-2.5 8.5-11.5 10ZM51.5 14.5q5.5-1 10.5 1 .8 2.5 0 5-6-.3-11.5-3Z"/>
+  <path fill="#6672e2" d="M52.3 12.5q.2-4.5 3-9.2-1.6 5.4-1 8.7ZM52 15.5q7-1.3 10.2-7.8-1.7 5.3-7.7 7.8ZM50.5 17.5q5.5 1.5 11.5.4v2.6q-6-.3-11.5-3Z"/>
+
+  <!-- A round head with a pointed ear on each side, in shadow: only a dark green rim shows around the mask. -->
+  <path fill="#1d4423" d="M11.5 20.5Q6 18 2.3 20q2.7 8 9.2 11ZM49.5 20.5q5.5-2.5 9.2-.5-2.7 8-9.2 11Z"/>
+  <path fill="#2d5a2a" d="M10.5 22.3q-3-1.5-5.5-1 1.8 4.3 5.5 6.7ZM50.5 22.3q3-1.5 5.5-1-1.8 4.3-5.5 6.7Z"/>
+  <path fill="#1d4423" d="M30.5 3.2c11.5 0 20 5.8 20 15.8C51.5 37 44 53.4 30.5 53.4S9.5 37 10.5 19c0-10 8.5-15.8 20-15.8Z"/>
+  <!-- A bone earring hanging from the tip of the ear. -->
+  <path fill="none" stroke="#c9c3a0" stroke-width=".6" d="M58.5 20.5l1.3 7.5"/>
+  <ellipse cx="60.2" cy="33" rx="2.3" ry="5.2" fill="#f1f2d6"/>
+  <path fill="#c5c8a4" d="M60.8 28.6q1.5 4.4 0 8.8 2.3-4.4 0-8.8Z"/>
+
+  <!-- The lit skin of the face below the mask, with a rim of light down one cheek and shade under the mask. -->
+  <path fill="#5f9259" d="M12.7 20.5q8.3 2.7 14.8.9 3-1.8 6 0 6.5 1.8 14.8-.9C50 35 43.5 51.8 30.5 51.8S11 35 12.7 20.5Z"/>
+  <path fill="#a3c9c6" d="M12.6 20.6l3.6 1.3q-.6 9.1 3.3 18.1L17 42.5q-4.4-7.5-4.4-21.9Z"/>
+  <path fill="#2f6b62" d="M16.2 21.9q4.3 1 7.8.5-2 4.1-2.5 7.1-2 3.5-2 10.5-3.9-9-3.3-18.1Z"/>
+  <path fill="#3a4c24" d="M44.8 21.9q-4.3 1-7.8.5 2 4.1 2.5 7.1 2.5-2 5.8-2Z"/>
+  <path fill="#d9dcbc" d="M44.5 27.8q3.5.7 3.7 5.2-.4 4.5-2.7 6.5-2.5-5.5-1-11.7Z"/>
+  <!-- The short, pale snout: a highlight on the bridge, two slit nostrils, and the lip curling back over the mouth. -->
+  <path fill="#cfe2c6" d="M30.5 19.9q2.7.2 3.5 1.9 1 2.8 5 4.4 3 1.4 3.3 4.3-11.8-5-23.6 0 .3-2.9 3.3-4.3 4-1.6 5-4.4.8-1.7 3.5-1.9Z"/>
+  <path fill="#f6fcf2" d="M30.5 20.6l2.3 4.6h-4.6Z"/>
+  <path fill="none" stroke="#33401e" stroke-width=".6" stroke-linecap="round" d="M28.5 27.1l1.1-1.4M32.5 27.1l-1.1-1.4"/>
+  <path fill="none" stroke="#86a67f" stroke-width=".5" stroke-linecap="round" d="M26.3 24.3q-4.8 1.5-6.3 5M34.7 24.3q4.8 1.5 6.3 5"/>
+
+  <!-- Jaw and muzzle: brown where the jaw catches the light, dark where it turns away, tan around the mouth and chin. -->
+  <path fill="#8a5a28" d="M13.2 38.5q3.8 2.3 6.3 2.3.8 4.5 3 6.7 4 1.8 8 1.9v2.4c-8 0-15-4.8-17.3-13.3Z"/>
+  <path fill="#3c1228" d="M30.5 49.4q4-.1 8-1.9 2.7-3.5 3.1-9l6.7-1.5c-1.3 9-8.3 14.8-17.8 14.8Z"/>
+  <path fill="#a8775f" d="M19.5 34h22q.5 8.5-3 13.5-3 4-8 4.3-5-.3-8-4.3-3.5-5-3-13.5Z"/>
+  <!-- The open mouth: two broad fangs hang from the upper lip, their points turned slightly outward; the tongue lies
+       behind an even row of lower teeth. -->
+  <path fill="#2b1014" d="M20.3 29.8q10.2-3.4 20.4 0 .9 6.7-2.1 11.4-8.1 1.8-16.2 0-3-4.7-2.1-11.4Z"/>
+  <path fill="#c98f9a" d="M22.8 38.5q7.7-7.5 15.4 0Z"/>
+  <path fill="#efe2e4" d="M23.6 37.9q6.9-1 13.8 0l-.4 2.8q-6.5.9-13 0Z"/>
+  <path fill="none" stroke="#8c6a78" stroke-width=".45" d="M25.8 37.6v3.3M28.1 37.4v3.6M30.5 37.4v3.7M32.9 37.4v3.6M35.2 37.6v3.3"/>
+  <path fill="#f6f2e4" d="M22.8 29q2.7-.8 5.4-.9-.8 3.6-4.2 6.3-1.3-2.6-1.2-5.4ZM38.2 29q-2.7-.8-5.4-.9.8 3.6 4.2 6.3 1.3-2.6 1.2-5.4Z"/>
+  <path fill="#cfc6b0" d="M27.2 28.2l1-.1q-.8 3.6-4.2 6.3 2.6-2.8 3.2-6.2ZM37.3 28.8l.9.2q.1 2.8-1.2 5.4.5-2.8.3-5.6Z"/>
+  <path fill="#b9806e" d="M22.4 41.2q8.1 1.8 16.2 0-.6 4.8-8.1 5.8-7.5-1-8.1-5.8Z"/>
+  <path fill="#d39d8a" d="M26.3 43.3q4.2.8 8.4 0-4.2 2.1-8.4 0Z"/>
+  <path fill="none" stroke="#7a4a44" stroke-width=".5" stroke-linecap="round" d="M27.2 48q3.3 1 6.6 0"/>
+  <!-- Scales on the cheeks. -->
+  <path fill="none" stroke="#12301a" stroke-opacity=".45" stroke-width=".4" stroke-linecap="round" d="M41.8 31.5q1.1 1.2 2.2 0M43 34.3q1.1 1.2 2.2 0M41.6 36.8q1.1 1.2 2.2 0M44.4 37q1.1 1.2 2.2 0M43 39.6q1.1 1.2 2.2 0M41.5 42.3q1.1 1.2 2.2 0M17 31.5q1.1 1.2 2.2 0M15.8 34.3q1.1 1.2 2.2 0M17.2 36.8q1.1 1.2 2.2 0M14.4 37q1.1 1.2 2.2 0M15.8 39.6q1.1 1.2 2.2 0M17.3 42.3q1.1 1.2 2.2 0"/>
+
+  <!-- The blue mask, a rounded cap pulled over the top of the head and down across the eyes. -->
+  <path fill="#2443d6" d="M12 18c0-8.5 8-13.2 18.5-13.2S49 9.5 49 18q0 1.8-.7 3-8.3 2.2-14.8.4-3-1.8-6 0-6.5 1.8-14.8-.4-.7-1.2-.7-3Z"/>
+  <path fill="#3f63ee" d="M15.5 15.5q5-5.7 13-6.5-3.5 4-2 9-6.5 1.3-11-2.5Z"/>
+  <path fill="#0f1c78" d="M12.1 19q8.9 2.4 15.4.4 3-1.8 6 0 6.5 2 15.4-.4 0 1-.6 2-8.3 2.2-14.8.4-3-1.8-6 0-6.5 1.8-14.8-.4-.6-1-.6-2Z"/>
+  <!-- A streak of light on the cloth, and the folds where it is drawn tight. -->
+  <path fill="#86a6ff" d="M24.5 10.2q6.5-3.2 14-1.4-6.5.6-12.5 3.2Z"/>
+  <path fill="none" stroke="#12227f" stroke-width=".6" stroke-linecap="round" d="M16 12.3q7-5.5 17-6M45 8.8q2.8 4.2 2.2 10.2M18.5 10.5q3-1.8 6.5-2.6"/>
+  <circle cx="49.7" cy="12.8" r="2.3" fill="#2a43c8"/>
+  <path fill="none" stroke="#12227f" stroke-width=".6" d="M48.4 11.3q1.8 1.5 1.3 3.7"/>
+  <!-- One eye glares pale under a slanted brow, its pupil a vertical slit; the other is lost in the shadow of its socket. -->
+  <path fill="#b9ceff" d="M19.7 17.6q2.5-4.4 7.7-3.4-1.5 4-7.7 3.4Z"/>
+  <path fill="#f4f8ff" d="M21.7 16.8q1.7-2.1 4.1-1.7-1.1 1.9-4.1 1.7Z"/>
+  <path fill="#04071c" d="M43 18.6q-3.4-7-10.6-5.2 1.2 7 10.6 5.2Z"/>
+  <path fill="#1b2f9c" d="M41.3 17.6q-2.5-4.4-7.7-3.4 1.5 4 7.7 3.4Z"/>
+  <path fill="#0a1560" d="M24 14.2q.9 1.7 0 3.5-.9-1.8 0-3.5Z"/>
+  <path fill="#04071c" d="M37 14.2q.9 1.7 0 3.5-.9-1.8 0-3.5Z"/>
+  <path fill="none" stroke="#0a1560" stroke-width="1" stroke-linecap="round" d="M18.6 15q4.2-3 9.6-1.5M42.4 15q-4.2-3-9.6-1.5"/>
+
+  <!-- The axe: a crescent blade with a bright edge, on a haft gripped in a steel gauntlet. -->
+  <path fill="none" stroke="#3a2416" stroke-width="2.4" stroke-linecap="round" d="M8.5 46.5l16 16.5"/>
+  <path fill="none" stroke="#8a6238" stroke-width=".7" stroke-linecap="round" d="M9.8 46.9l14.4 14.9"/>
+  <path fill="#7268c6" d="M1.2 60.5Q-1 46 7.5 36.8q6-.3 10 8.2-4.5-1.5-7 1.5-1.5 2-3 6.5-2.5 3-6.3 7.5Z"/>
+  <path fill="#40378f" d="M10.5 46.5q-1.5 2-3 6.5-2.5 3-6.3 7.5 2-8 5.8-13 1.5-1.5 3.5-1Z"/>
+  <path fill="none" stroke="#dcd0ff" stroke-width="2.2" stroke-linecap="round" d="M2 59Q.8 46.5 8 38.2q5-.2 8.5 5.8"/>
+  <path fill="none" stroke="#f7f3ff" stroke-width=".8" stroke-linecap="round" d="M3.5 47q1.5-5 5-8"/>
+  <ellipse cx="12.3" cy="47.3" rx="1.9" ry="1.6" fill="#120a30"/>
+  <path fill="#c9bbf2" d="M22.5 60l7.5.5 1 3.5h-8Z"/>
+  <path fill="#d5caf6" stroke="#1c1244" stroke-width=".6" d="M11.5 52q3.5-2.5 7.5 0 2 3.5-.5 6.5-4 1.5-7-1-1.5-2.5 0-5.5Z"/>
+  <path fill="#f6f2ff" d="M13 53q2.5-1.5 5 .2-.3 1.6-1.2 2.3-2.8.3-3.8-2.5Z"/>
+  <path fill="none" stroke="#3a2c78" stroke-width=".5" stroke-linecap="round" d="M13.5 56.3l-.7 1.7M15.7 56.8l-.4 2M17.8 56.3l.3 1.8M12 55.2q3.5 1.8 7.2.3"/>
+
+  <!-- Shoulder plate with its ridge, studs and spike. -->
+  <path fill="#2a1a52" d="M40 64q0-12 9-21 8-4 15-2v23Z"/>
+  <path fill="none" stroke="#5b46a0" stroke-width=".7" d="M41 62q.5-10.5 8.5-18 7.5-3.5 14.5-1.8"/>
+  <path fill="#b9a6ee" d="M50 42.5q3.5-1 4.5 1l-1 6.5q-2.5 1-4-.5Z"/>
+  <circle cx="42" cy="54" r="2.2" fill="#eadcf8"/>
+  <circle cx="41.4" cy="53.4" r=".8" fill="#fff"/>
+  <circle cx="50.5" cy="53.5" r="1.8" fill="#0f0828"/>
+  <path fill="#d9ccff" d="M47.5 58l14.5-1 .5 3-14.5 1Z"/>
+  <path fill="#f1eaff" d="M55.5 57.5l3-6 2 5.7Z"/>
+</svg>

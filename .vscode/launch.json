@@ -1,0 +1,34 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      // F5 opens the animation in Edge with breakpoints bound to src/send-spike.ts.
+      "name": "Debug in Edge",
+      "type": "msedge",
+      "request": "launch",
+      "url": "http://127.0.0.1:8000/",
+      // Map the served web root and the paths in the source maps back to the workspace.
+      "pathMapping": {
+        "/": "${workspaceFolder}/public",
+        "/src": "${workspaceFolder}/src"
+      },
+      // Use the source map of the page's script, which also covers the PixiJS code inside it,
+      // but not the maps that the packages in node_modules refer to, which are not published.
+      "resolveSourceMapLocations": ["**", "!**/node_modules/**"],
+      // Starts the static file server from build.mjs on port 8000 unless it is already running.
+      "preLaunchTask": "Serve"
+    },
+    {
+      "name": "Debug in Chrome",
+      "type": "chrome",
+      "request": "launch",
+      "url": "http://127.0.0.1:8000/",
+      "pathMapping": {
+        "/": "${workspaceFolder}/public",
+        "/src": "${workspaceFolder}/src"
+      },
+      "resolveSourceMapLocations": ["**", "!**/node_modules/**"],
+      "preLaunchTask": "Serve"
+    }
+  ]
+}

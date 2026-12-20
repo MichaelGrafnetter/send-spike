@@ -1,0 +1,74 @@
+name: Deploy to GitHub Pages
+
+on:
+  # Direct commits and merged pull requests both arrive as pushes to main.
+  push:
+    branches: [main]
+  # Build pull requests without deploying them.
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v7
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: lts/*
+          cache: npm
+
+      - name: Install the pinned compiler, linter, minifier, and PixiJS
+        run: npm ci
+
+      # The runner's own Chrome draws the spike frames, in software, the link preview from the README's snapshot,
+      # and the icons from the spiked ball on the icon cube.
+      - name: Type-check, lint, minify the script and stylesheet into the web root, then draw the spike frames, the link preview, and the icons
+        run: npm run build
+
+      - name: Read the version from package.json
+        id: package
+        run: echo "version=$(node --print "require('./package.json').version")" >> "$GITHUB_OUTPUT"
+
+      # Attach the built site to every run, including pull requests, as a plain downloadable archive.
+      - name: Upload the built site as a build artifact
+        uses: actions/upload-artifact@v7
+        with:
+          name: send-spike-${{ steps.package.outputs.version }}
+          path: public
+          if-no-files-found: error
+
+      # GitHub Pages deploys from its own tar-based artifact, which expires after one day.
+      - name: Upload the web root for GitHub Pages
+        if: github.event_name != 'pull_request'
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: public
+
+  deploy:
+    name: Deploy
+    if: github.event_name != 'pull_request'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    # Let a running deployment finish and queue only the newest commit behind it.
+    concurrency:
+      group: pages
+      cancel-in-progress: false
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5

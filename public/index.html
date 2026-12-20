@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Send Spike</title>
+  <meta name="description" content="A fan recreation of the Send Spike computer hacking scene from GoldenEye (1995), animated in the browser with PixiJS.">
+  <link rel="canonical" href="https://spike.dsinternals.com/">
+  <meta name="theme-color" content="#020407">
+
+  <!-- Icons of the spiked ball on the icon cube. Browsers without SVG favicon support use the PNG.
+       The build makes all three from the cube's face. -->
+  <link rel="icon" href="favicon.png" type="image/png" sizes="48x48">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" sizes="any">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+
+  <!-- Link previews for Open Graph readers such as Facebook, LinkedIn, Slack, and Discord.
+       The build draws social-preview.png from the snapshot of the animation in the README. -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Send Spike">
+  <meta property="og:title" content="Send Spike: the GoldenEye hacking scene, recreated">
+  <meta property="og:description" content="A fan recreation of the Send Spike computer hacking scene from GoldenEye (1995), animated in the browser with PixiJS.">
+  <meta property="og:url" content="https://spike.dsinternals.com/">
+  <meta property="og:image" content="https://spike.dsinternals.com/assets/images/social-preview.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="A retro computer screen tracing a connection across a world map from Severnaya to London.">
+
+  <!-- Link previews on X (Twitter) -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Send Spike: the GoldenEye hacking scene, recreated">
+  <meta name="twitter:description" content="A fan recreation of the Send Spike computer hacking scene from GoldenEye (1995), animated in the browser with PixiJS.">
+  <meta name="twitter:image" content="https://spike.dsinternals.com/assets/images/social-preview.png">
+  <meta name="twitter:image:alt" content="A retro computer screen tracing a connection across a world map from Severnaya to London.">
+
+  <link rel="stylesheet" href="assets/styles/send-spike.css">
+  <!-- The script carries PixiJS and PixiJS 3D with it, so the page loads nothing from other sites. -->
+  <script type="module" src="assets/scripts/send-spike.js"></script>
+</head>
+<body>
+  <main>
+    <canvas id="screen" width="640" height="480" aria-label="Animated Severnaya computer screen">
+      A retro computer console displays an intrusion warning, a spike confirmation, and a connection trace.
+    </canvas>
+    <p class="visually-hidden" id="status" role="status">Loading Send Spike</p>
+    <p id="error" role="alert" hidden>Could not start Send Spike.</p>
+    <!-- The script draws the animation, so a browser that runs no scripts shows this in place of the canvas. -->
+    <noscript><p>Send Spike needs JavaScript to play the animation.</p></noscript>
+  </main>
+  <div class="controls" role="group" aria-label="Playback controls">
+    <div class="transport-deck">
+      <div class="transport-buttons">
+        <button id="play" type="button" aria-label="Play" disabled>
+          <img class="play-icon" src="assets/images/buttons/play.svg" alt="">
+          <img class="pause-icon" src="assets/images/buttons/pause.svg" alt="">
+        </button>
+        <button id="replay" type="button" aria-label="Replay" disabled>
+          <img src="assets/images/buttons/replay.svg" alt="">
+        </button>
+      </div>
+      <!-- One display, like that of a video player: the elapsed time and two indicators that the script lights.
+           The first shows the rating, G or PG with the dinosaur parameter. The second shows 3D where PixiJS 3D draws, or 2D. -->
+      <div class="transport-display">
+        <span id="elapsed" aria-hidden="true">00:00</span>
+        <span class="indicators">
+          <span id="rating" class="indicator" role="img"></span>
+          <span id="dimensions" class="indicator" role="img"></span>
+        </span>
+      </div>
+      <div class="timeline">
+        <input id="seek" type="range" disabled min="0" value="0" step="0.05" aria-label="Playback position">
+      </div>
+      <div class="transport-buttons">
+        <!-- Pressed while the address carries the dinosaur parameter. -->
+        <button id="dinosaur" type="button" aria-label="Dinosaur" aria-pressed="false" disabled></button>
+        <a class="source-link" href="https://github.com/MichaelGrafnetter/send-spike" target="_blank" rel="noopener"
+          aria-label="Source code on GitHub">
+          <img src="assets/images/buttons/github.svg" alt="">
+        </a>
+      </div>
+    </div>
+  </div>
+  <!-- Asks before the dinosaur button turns the parameter on, in M's words to Bond, until Continue has answered once. -->
+  <dialog id="dinosaur-dialog" aria-labelledby="dinosaur-speaker" aria-describedby="dinosaur-quote">
+    <form method="dialog">
+      <div class="dialog-display">
+        <p id="dinosaur-speaker">M to James Bond:</p>
+        <p id="dinosaur-quote">“I think you’re a sexist, misogynist dinosaur.<br>A relic of the Cold War.”</p>
+      </div>
+      <div class="dialog-buttons">
+        <button value="continue" autofocus>Continue</button>
+        <button value="cancel">Cancel</button>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>

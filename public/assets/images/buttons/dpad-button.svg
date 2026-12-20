@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 26 26">
+  <title>Amber D-pad button</title>
+  <!-- The lit position of the D-pad. It has the size and shading of the blue D-pad buttons in trace-screen.svg, so it covers one of them exactly. -->
+  <defs>
+    <radialGradient id="dpad-button" cx=".5" cy=".5" r=".5" fx=".34" fy=".31">
+      <stop offset="0" stop-color="#f8e1ae"/>
+      <stop offset=".42" stop-color="#c39a57"/>
+      <stop offset="1" stop-color="#1c2a61"/>
+    </radialGradient>
+  </defs>
+  <circle cx="13" cy="13" r="13" fill="url(#dpad-button)"/>
+</svg>

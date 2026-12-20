@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 150.55" width="448" height="150.55" role="img" aria-labelledby="title">
+  <title id="title">Send Spike dinosaur window: M to James Bond, “I think you’re a sexist, misogynist dinosaur. A relic of the Cold War.”</title>
+  <defs>
+    <linearGradient id="deck" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d9ddd8"/><stop offset="1" stop-color="#a6b0b6"/></linearGradient>
+    <pattern id="brushed" y="1.55" width="3" height="3" patternUnits="userSpaceOnUse"><rect width="3" height="1" fill="#26323b" fill-opacity=".075"/></pattern>
+    <linearGradient id="deckEdge" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eef0eb"/><stop offset=".05" stop-color="#49535c"/></linearGradient>
+    <linearGradient id="button" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e4e9e8"/><stop offset=".54" stop-color="#98a7b4"/><stop offset="1" stop-color="#788c9e"/></linearGradient>
+    <linearGradient id="buttonRim" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".3" stop-color="#fff" stop-opacity="0"/></linearGradient>
+    <linearGradient id="display" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#313d4d" stop-opacity=".4"/><stop offset=".06" stop-color="#313d4d" stop-opacity="0"/></linearGradient>
+  </defs>
+  <!-- Brushed-metal housing -->
+  <rect x="0.5" y="0.5" width="447" height="149.55" rx="8" fill="url(#deck)"/>
+  <rect x="0.5" y="0.5" width="447" height="149.55" rx="8" fill="url(#brushed)" stroke="url(#deckEdge)"/>
+  <rect x="1.5" y="1.5" width="445" height="147.55" rx="7" fill="none" stroke="#f4f7f4" stroke-opacity=".3"/>
+  <!-- Display with M's words. The page sets the window in TeX Gyre Heros, a free font with the letters of Helvetica.
+       A picture on GitHub cannot load that font, so the text falls back to the Helvetica or the Arial of the system. -->
+  <rect x="9.39" y="10.39" width="429.22" height="87.38" rx="3" fill="#eee"/>
+  <rect x="9.89" y="9.89" width="428.22" height="86.38" rx="3" fill="#dce1bd" stroke="#5a6159"/>
+  <rect x="10.39" y="10.39" width="427.22" height="85.38" rx="2" fill="url(#display)"/>
+  <g font-family="'TeX Gyre Heros', Helvetica, Arial, sans-serif" font-size="14" fill="#263127" text-anchor="middle">
+    <text x="224" y="36.2">M to James Bond:</text>
+    <text x="224" y="60.89" font-weight="bold">“I think you’re a sexist, misogynist dinosaur.</text>
+    <text x="224" y="81.19" font-weight="bold">A relic of the Cold War.”</text>
+  </g>
+  <!-- Continue button -->
+  <rect x="123.55" y="106.16" width="98" height="36" rx="18" fill="#374351" fill-opacity=".6"/>
+  <rect x="124.05" y="105.66" width="97" height="35" rx="17.5" fill="url(#button)" stroke="#4d5c68"/>
+  <rect x="125.05" y="106.66" width="95" height="33" rx="16.5" fill="none" stroke="url(#buttonRim)"/>
+  <!-- Cancel button -->
+  <rect x="226.44" y="106.16" width="98" height="36" rx="18" fill="#374351" fill-opacity=".6"/>
+  <rect x="226.94" y="105.66" width="97" height="35" rx="17.5" fill="url(#button)" stroke="#4d5c68"/>
+  <rect x="227.94" y="106.66" width="95" height="33" rx="16.5" fill="none" stroke="url(#buttonRim)"/>
+  <g font-family="'TeX Gyre Heros', Helvetica, Arial, sans-serif" font-size="14" font-weight="bold" fill="#152838" text-anchor="middle">
+    <text x="172.55" y="128.93">Continue</text>
+    <text x="275.44" y="128.93">Cancel</text>
+  </g>
+</svg>

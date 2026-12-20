@@ -1,0 +1,16 @@
+{
+  "recommendations": [
+    // Applies the indentation and line-ending rules in .editorconfig.
+    "editorconfig.editorconfig",
+    // Shows the problems that npm run lint reports, using eslint.config.mjs.
+    "dbaeumer.vscode-eslint",
+    // Serves the public folder over HTTP so the preview uses WebGL like the published site.
+    "ms-vscode.live-server",
+    // Previews the SVG artwork next to its source.
+    "jock.svg",
+    // Validates and runs the GitHub Pages workflow.
+    "github.vscode-github-actions",
+    // Reviews and creates pull requests and issues without leaving the editor.
+    "github.vscode-pull-request-github"
+  ]
+}

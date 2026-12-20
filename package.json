@@ -1,0 +1,30 @@
+{
+  "name": "send-spike",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "typecheck": "tsc --project tsconfig.json",
+    "typecheck:watch": "tsc --project tsconfig.json --watch --preserveWatchOutput",
+    "lint": "eslint src",
+    "bundle": "node build.mjs",
+    "build": "npm run typecheck && npm run lint && npm run bundle && npm run render",
+    "watch": "node build.mjs --watch",
+    "serve": "node build.mjs --serve",
+    "render": "node render.mjs"
+  },
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "@pixi/3d": "0.1.0",
+    "esbuild": "0.28.2",
+    "eslint": "10.17.0",
+    "eslint-plugin-jsdoc": "62.9.0",
+    "eslint-plugin-tsdoc": "0.5.4",
+    "gifenc": "1.0.3",
+    "pixi-filters": "6.1.5",
+    "pixi.js": "8.23.0",
+    "playwright-core": "1.66.0",
+    "typescript": "5.9.3",
+    "typescript-eslint": "8.76.0",
+    "wawoff2": "2.0.1"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  // Validate with the TypeScript version pinned in package.json, using the options in tsconfig.json.
+  "js/ts.tsdk.path": "node_modules/typescript/lib",
+  "js/ts.tsdk.promptToUseWorkspaceVersion": true,
+
+  // Keep the minified build output out of search results.
+  "search.exclude": {
+    "public/assets/scripts": true,
+    "public/assets/styles": true
+  },
+
+  // Serve the web root when previewing with the Live Preview extension.
+  "livePreview.serverRoot": "/public"
+}

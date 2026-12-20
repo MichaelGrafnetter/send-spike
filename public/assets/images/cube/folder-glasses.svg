@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <title>Hand-drawn yellow folder wearing dark glasses</title>
+  <defs>
+    <!-- Nudges the strokes by a slow noise so they waver like a felt-tip line, then softens their edges a little. -->
+    <filter id="wobble" x="-10%" y="-10%" width="120%" height="120%">
+      <feTurbulence type="fractalNoise" baseFrequency=".09" numOctaves="2" seed="4"/>
+      <feDisplacementMap in="SourceGraphic" scale="1.2" xChannelSelector="R" yChannelSelector="G"/>
+      <feGaussianBlur stdDeviation=".3"/>
+    </filter>
+  </defs>
+  <path fill="#dbe3f1" d="M0 0h64v64H0z"/>
+  <g filter="url(#wobble)" stroke-linejoin="round" stroke-linecap="round">
+    <!-- The folder is a single yellow sheet that nearly fills the pale face.
+         Its tab sits at the upper left, with a leaning left side and a long slope down to the top edge. -->
+    <path fill="#ecbc24" stroke="#152a5e" stroke-width="2.8" d="M4 25.4Q4.1 20.6 5.5 16.8L7.3 12Q8.6 9.1 11.7 9L18.1 8.8Q20.7 9 22.3 11.2L27 18.2Q28.1 19.8 30.2 19.8L56.1 19.6Q59.9 19.8 60 23.8L60.2 54.5Q60.1 58.4 56.3 58.5L7.9 58.7Q4.1 58.6 4 54.7Z"/>
+    <!-- The glasses are seen from the left, so the right lens is nearer and larger.
+         Each dark lens hangs below the brow bar and leans the way the temples do. -->
+    <g fill="#0f2254">
+      <path d="M14 35.3Q18.8 34.2 23.8 35.5L22.4 45Q20.4 48.9 16.6 48.9 13 48.3 12.4 44.4 12.2 39.6 14 35.3Z"/>
+      <path d="M30.6 34.1Q36.8 32.8 43.2 34.4L41.8 46.4Q39.8 51.6 35.6 51.7 31.2 51.2 30.2 46 29.4 39.6 30.6 34.1Z"/>
+    </g>
+    <!-- The light caught in the upper left of each lens. -->
+    <g fill="#8aa4d8">
+      <path d="M15.5 36.9Q18.4 36.1 21 37.3L20 41.2Q18 43.2 15.1 42.5 14.7 39.6 15.5 36.9Z"/>
+      <path d="M31.8 36.4Q34.8 35.4 37.4 36.8L36.4 41.4Q35.2 44.2 33.2 45.4 31.8 45 31.4 42.6 31.2 39.4 31.8 36.4Z"/>
+    </g>
+    <!-- The frame: the brow bar across both lenses, and a temple rising from each end. The far temple is short and steep,
+         and the near one runs up to the right and ends in the hook that goes behind the ear. -->
+    <g fill="none" stroke="#0f2254">
+      <path stroke-width="2.6" d="M15 35.1Q22.4 35.7 29.8 34.7T42.8 34"/>
+      <path stroke-width="5.2" d="M16.2 34.2Q16.3 30.4 17.4 27.2"/>
+      <path stroke-width="3.6" d="M42.6 34.2Q47.6 30.6 51.8 25.4 53.8 26 53.2 28.2"/>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,23 @@
+# Packages installed by npm ci
+node_modules/
+
+# Script and stylesheet minified from src by npm run build, with their source maps
+/public/assets/scripts/
+/public/assets/styles/
+
+# Fonts compressed to WOFF2 by npm run build from src/fonts, with a copy of their licenses
+/public/assets/fonts/
+
+# Frames of the trace spike drawn by npm run build, for browsers without WebGL 2
+/public/assets/images/icons/spike-frames.gif
+
+# Link preview drawn by npm run build from the snapshot in the README
+/public/assets/images/social-preview.png
+
+# Site icons made by npm run build from the cube's spiked ball
+/public/favicon.svg
+/public/favicon.png
+/public/apple-touch-icon.png
+
+# npm error logs
+npm-debug.log*

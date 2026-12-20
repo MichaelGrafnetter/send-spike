@@ -1,0 +1,392 @@
+/* Fonts of the playback bar's display and of the dinosaur window. The page carries them,
+   so both look the same on every system.
+   The build compresses them from src/fonts into assets/fonts as WOFF2 and leaves these addresses as they are:
+   they lead there from the stylesheet in assets/styles.
+   Until a font has arrived, its text stays blank instead of showing in another font first. */
+
+/* Seven-segment digits for the elapsed time. */
+@font-face {
+  font-family: "DSEG7 Classic";
+  font-weight: bold;
+  font-display: block;
+  src: url("../fonts/DSEG7Classic-Bold.woff2") format("woff2");
+}
+
+/* The terminal font of the animation, for the letters of the indicators. */
+@font-face {
+  font-family: VT323;
+  font-display: block;
+  src: url("../fonts/VT323-Regular.woff2") format("woff2");
+}
+
+/* The typeface of the dinosaur window, a free font with the letters of Helvetica. The animation sets the address
+   on the FBI card in its bold weight. The window also has a line in the regular weight. */
+@font-face {
+  font-family: "TeX Gyre Heros";
+  font-display: block;
+  src: url("../fonts/TeXGyreHeros-Regular.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "TeX Gyre Heros";
+  font-weight: bold;
+  font-display: block;
+  src: url("../fonts/TeXGyreHeros-Bold.woff2") format("woff2");
+}
+
+/* Page and canvas layout */
+
+:root {
+  color-scheme: dark;
+  font: 14px system-ui, sans-serif;
+  background: #020407;
+  color: #d7e6ff;
+  /* The blue of the playhead, which the pressed dinosaur button takes too. */
+  --blue-light: #799bb0;
+  --blue-dark: #3a5f75;
+  --blue-border: #203748;
+  /* The two colors of the monochrome displays: what is lit on them, and the glass behind it. */
+  --display-ink: #263127;
+  --display-glass: #dce1bd;
+}
+
+body {
+  display: grid;
+  margin: 0;
+  min-height: 100dvh;
+  place-items: center;
+}
+
+canvas {
+  display: block;
+  /* Fit the 4:3 animation inside the viewport. */
+  width: min(100vw, 133.333dvh);
+  height: auto;
+
+  &[hidden] { display: none; }
+}
+
+/* Playback bar placement and visibility */
+
+.controls {
+  position: fixed;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  display: flex;
+  justify-content: center;
+  padding: .6rem;
+  opacity: 0;
+
+  /* The script adds is-pinned for the controls parameter, which keeps the bar on screen during playback too. */
+  &:hover, &:focus-within, &.is-paused, &.is-pinned { opacity: 1; }
+
+  @media (pointer: coarse) { opacity: 1; }
+}
+
+/* Brushed-metal housing and the display. The dinosaur button's window shares the look of both. */
+
+.transport-deck {
+  display: grid;
+  grid-template-columns: auto auto minmax(2rem, 1fr) auto;
+  align-items: center;
+  gap: .55rem;
+  width: min(100%, 35rem);
+  padding: .35rem .6rem;
+}
+
+.transport-deck, #dinosaur-dialog {
+  box-sizing: border-box;
+  border: 1px solid #49535c;
+  border-top-color: #eef0eb;
+  border-radius: .6rem;
+  background:
+    repeating-linear-gradient(0deg, #26323b13 0 1px, transparent 1px 3px),
+    linear-gradient(#d9ddd8, #a6b0b6);
+  box-shadow: inset 0 0 0 1px #f4f7f44d, 0 3px 12px #000a;
+  /* Both keep their own colors in a forced-colors theme, such as the contrast themes of Windows.
+     The theme would take the metal away and let the animation show through, and it cannot recolor the icons,
+     which would then be dark on dark buttons. The contrast of their own colors is high enough to read. */
+  forced-color-adjust: none;
+}
+
+.transport-display, .dialog-display {
+  border: 1px solid #5a6159;
+  border-radius: .22rem;
+  background: var(--display-glass);
+  box-shadow: inset 0 1px 3px #313d4d66, 0 1px #eee;
+  color: var(--display-ink);
+  font: bold 1rem monospace;
+  text-align: center;
+}
+
+/* The transport's display shows the elapsed time and, next to it, the two indicators. */
+.transport-display {
+  display: flex;
+  align-items: center;
+  gap: .4rem;
+  padding: .3rem .45rem;
+
+  /* A narrow phone has no room for the indicators beside the time: they would push the buttons out of the housing.
+     There they go under the time, and the digits are smaller, so the display is no wider than it was
+     before it had indicators. The width is in pixels, like the size of the buttons. */
+  @media (max-width: 408px) {
+    flex-direction: column;
+    gap: 2px;
+    padding-block: .2rem .25rem;
+  }
+}
+
+/* The time is set in seven-segment digits. They fill the height of the font exactly, so a line as tall
+   as the font is as tall as the digits, and centering the line centers them. */
+#elapsed {
+  position: relative;
+  font: bold 16px/1 "DSEG7 Classic", monospace;
+
+  /* The segments that are not lit still show faintly, as they do on a real display: an 8 lights all seven. */
+  &::before {
+    position: absolute;
+    inset: 0;
+    opacity: .09;
+    content: "88:88";
+  }
+
+  @media (max-width: 408px) { font-size: 12px; }
+}
+
+.indicators {
+  display: flex;
+  gap: 2px;
+}
+
+/* An indicator is a lit square with rounded corners, in the color of the time, and one or two letters
+   left out of it, as on the monochrome display of a video player. Both indicators are the same size,
+   whatever they say. The sizes are in pixels because VT323 imitates the pixels of a terminal:
+   at 12.5px each of its scanlines is one pixel tall and a capital is 7 pixels tall, so the letters stay sharp. */
+.indicator {
+  width: 16px;
+  height: 13px;
+  border-radius: 2px;
+  background: var(--display-ink);
+  color: var(--display-glass);
+  /* The line has no height of its own. The strut below gives it one. */
+  font: 12.5px/0 VT323, monospace;
+  /* VT323 has one weight, and its strokes are thin for letters this small on a dark square.
+     An outline in the color of the letters thickens them by the same amount in every browser,
+     which a bold made up by the browser would not. */
+  -webkit-text-stroke: .4px;
+  white-space: nowrap;
+
+  /* The letters are capitals and digits, which stand on the baseline and all reach the same height.
+     Centering their line would not center them, because a font leaves more room above its capitals than below.
+     So an empty strut stands on the baseline next to them, as tall as half the square plus half a capital,
+     which is .56em tall in VT323. It reaches the top of the square, which puts the middle of the capitals
+     in the middle of the square: 3 pixels above them and 3 below. */
+  &::before {
+    display: inline-block;
+    height: calc(50% + .28em);
+    content: "";
+  }
+
+  /* An indicator that the script has not lit yet keeps its place and shows nothing. */
+  &:empty { visibility: hidden; }
+}
+
+/* Play, pause, replay, and dinosaur buttons, the link to the source code, and the window's two answers */
+
+.transport-buttons, .dialog-buttons {
+  display: flex;
+  gap: .35rem;
+}
+
+.transport-buttons button, .source-link, .dialog-buttons button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid #4d5c68;
+  border-radius: 22px;
+  background: linear-gradient(#e4e9e8, #98a7b4 54%, #788c9e);
+  box-shadow: inset 0 1px 1px #fff, 0 1px 1px #37435199;
+  color: #152838;
+  cursor: pointer;
+}
+
+/* Keep the link the same size as the buttons despite its border. */
+.source-link { box-sizing: border-box; }
+
+/* Not nested in the rule above, where the build would have to wrap its three selectors in :is() to write it out flat. */
+.transport-buttons button:active, .source-link:active, .dialog-buttons button:active {
+  background: linear-gradient(#8097a8, #c5d2d7);
+  box-shadow: inset 0 2px 4px #263d54a6;
+}
+
+.transport-buttons button:disabled { opacity: .6; }
+/* The icons take about three fifths of a button, the usual share for an icon button. */
+.transport-buttons img, .source-link img { width: 26px; height: 26px; }
+
+/* The player updates data-playing to switch the visible SVG. */
+#play {
+  .pause-icon { display: none; }
+
+  &[data-playing="true"] {
+    .play-icon { display: none; }
+    .pause-icon { display: inline; }
+  }
+}
+
+#dinosaur {
+  &::before {
+    content: "";
+    width: 26px;
+    height: 26px;
+    background: currentColor;
+    mask: url("../images/buttons/dinosaur.svg") center / contain no-repeat;
+  }
+
+  /* The dinosaur button stays down while the address carries the dinosaur parameter.
+     It takes the blue of the playhead and of the played part of the timeline. */
+  &[aria-pressed="true"] {
+    border-color: var(--blue-border);
+    background: linear-gradient(var(--blue-dark), var(--blue-light));
+    box-shadow: inset 0 2px 4px #0f2233a6;
+
+    /* The gradient stops align with the top and bottom of the silhouette within the SVG viewBox. */
+    &::before { background: linear-gradient(#e4e9e8 11.5%, #b0bcc5 90%); }
+  }
+}
+
+/* Keyboard focus for buttons, the scrubber, and the source link, and the focused answer in the window */
+
+/* In the window the ring shows without the keyboard too, because it marks the answer that Enter gives. */
+.transport-buttons button:focus-visible, #seek:focus-visible, .source-link:focus-visible,
+.dialog-buttons button:focus {
+  outline: 2px solid #123f60;
+  outline-offset: 2px;
+}
+
+/* Timeline and progress track */
+
+.timeline {
+  --thumb-size: 14px;
+  /* The player writes this percentage as the playhead moves. */
+  --progress: 0%;
+  position: relative;
+  display: grid;
+  align-items: center;
+  height: 32px;
+
+  &::before {
+    position: absolute;
+    inset-inline: calc(var(--thumb-size) / 2);
+    height: 8px;
+    border: 1px solid #55636b;
+    border-radius: 3px;
+    background: linear-gradient(to right, #416b85 var(--progress), #dce3de var(--progress));
+    box-shadow: inset 0 1px 2px #1f324b70, 0 1px #eef2ed;
+    content: "";
+    pointer-events: none;
+  }
+}
+
+#seek {
+  appearance: none;
+  position: relative;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+
+  /* Native range-input styling for Chromium and Firefox.
+     A browser drops a rule whose selectors name a part it does not know, so each part has a rule of its own. */
+
+  &::-webkit-slider-runnable-track {
+    height: var(--thumb-size);
+    background: transparent;
+  }
+
+  &::-moz-range-track { background: transparent; }
+
+  &::-webkit-slider-thumb {
+    appearance: none;
+    width: var(--thumb-size);
+    height: var(--thumb-size);
+    border: 1px solid var(--blue-border);
+    border-radius: 50%;
+    background: linear-gradient(var(--blue-light), var(--blue-dark));
+  }
+
+  &::-moz-range-thumb {
+    box-sizing: border-box;
+    width: var(--thumb-size);
+    height: var(--thumb-size);
+    border: 1px solid var(--blue-border);
+    border-radius: 50%;
+    background: linear-gradient(var(--blue-light), var(--blue-dark));
+  }
+}
+
+/* Window that asks before the dinosaur button turns the parameter on */
+
+#dinosaur-dialog {
+  /* The typeface of the window's words and of its two answers. The others stand in only if its file does not arrive. */
+  --dialog-font: "TeX Gyre Heros", Helvetica, Arial, sans-serif;
+  width: min(100% - 1.2rem, 32rem);
+  padding: .6rem;
+
+  &::backdrop { background: #020407b3; }
+}
+
+.dialog-display {
+  margin-bottom: .6rem;
+  padding: .7rem .8rem;
+  font-family: var(--dialog-font);
+  line-height: 1.45;
+  text-wrap: balance;
+
+  p { margin: 0; }
+}
+
+/* The line that says who is speaking is lighter than the quote. */
+#dinosaur-speaker {
+  margin-bottom: .35rem;
+  font-weight: normal;
+}
+
+.dialog-buttons {
+  justify-content: center;
+
+  button {
+    width: 7rem;
+    height: 36px;
+    font: bold 1rem var(--dialog-font);
+  }
+}
+
+/* Startup error, the note for browsers that run no scripts, and screen-reader status */
+
+#error, noscript p {
+  max-width: 28rem;
+  padding: 1rem;
+  text-align: center;
+}
+
+/* Without scripts nothing draws on the canvas and nothing ever finishes loading, so only the note shows. */
+@media (scripting: none) {
+  canvas, #status { display: none; }
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  /* Without its paragraph margin, and pulled back by its own size, it adds nothing to the height of the page.
+     Otherwise it would hang below a canvas that fills the window, and the page would scroll. */
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

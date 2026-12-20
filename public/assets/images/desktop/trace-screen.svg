@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="480" viewBox="0 0 640 480">
+  <title>Severnaya monitor</title>
+  <!-- Static chrome of the computer screen. The animation draws the labels, the amber D-pad button, the minimap,
+       the rotating cube or spike, and every scene on top of it. -->
+  <defs>
+    <radialGradient id="backdrop" gradientUnits="userSpaceOnUse" cx="320" cy="220" r="390" fx="330" fy="200" fr="30">
+      <stop offset="0" stop-color="#131e1d"/>
+      <stop offset=".64" stop-color="#0b1516"/>
+      <stop offset="1" stop-color="#050c12"/>
+    </radialGradient>
+    <linearGradient id="blue" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="72">
+      <stop offset="0" stop-color="#526da4"/>
+      <stop offset="1" stop-color="#344c78"/>
+    </linearGradient>
+    <linearGradient id="steel" gradientUnits="userSpaceOnUse" x1="0" y1="370" x2="0" y2="480">
+      <stop offset="0" stop-color="#5276ad"/>
+      <stop offset=".35" stop-color="#385b96"/>
+      <stop offset="1" stop-color="#293f78"/>
+    </linearGradient>
+    <radialGradient id="dpad-button" cx=".5" cy=".5" r=".5" fx=".34" fy=".31">
+      <stop offset="0" stop-color="#b7d9ff"/>
+      <stop offset=".42" stop-color="#5483ce"/>
+      <stop offset="1" stop-color="#1c2a61"/>
+    </radialGradient>
+    <g id="contact" fill="#304475">
+      <circle cx="30" cy="21" r="17"/>
+      <path d="M6 59v-7c0-8 11-14 24-14s24 6 24 14v7Z"/>
+    </g>
+  </defs>
+
+  <rect width="640" height="480" fill="url(#backdrop)"/>
+
+  <!-- Toolbar: each button has a light top-left edge, a dark bottom-right edge, and a gradient face. -->
+  <rect x="2" width="636" height="72" fill="#233957"/>
+  <g fill="#7999bc">
+    <rect x="2" width="127" height="35"/>
+    <rect x="2" y="35" width="127" height="35"/>
+    <rect x="129" width="127" height="35"/>
+    <rect x="129" y="35" width="127" height="35"/>
+    <rect x="256" width="127" height="70"/>
+    <rect x="383" width="127" height="70"/>
+    <rect x="510" width="127" height="70"/>
+  </g>
+  <g fill="#243e66">
+    <rect x="4" y="2" width="125" height="33"/>
+    <rect x="4" y="37" width="125" height="33"/>
+    <rect x="131" y="2" width="125" height="33"/>
+    <rect x="131" y="37" width="125" height="33"/>
+    <rect x="258" y="2" width="125" height="68"/>
+    <rect x="385" y="2" width="125" height="68"/>
+    <rect x="512" y="2" width="125" height="68"/>
+  </g>
+  <g fill="url(#blue)">
+    <rect x="4" y="2" width="123" height="31"/>
+    <rect x="4" y="37" width="123" height="31"/>
+    <rect x="131" y="2" width="123" height="31"/>
+    <rect x="131" y="37" width="123" height="31"/>
+    <rect x="258" y="2" width="123" height="66"/>
+    <rect x="385" y="2" width="123" height="66"/>
+    <rect x="512" y="2" width="123" height="66"/>
+  </g>
+  <use href="#contact" x="289.5" y="4"/>
+  <use href="#contact" x="416.5" y="4"/>
+  <use href="#contact" x="543.5" y="4"/>
+
+  <!-- Lower control panel -->
+  <rect x="4" y="377" width="632" height="102" fill="#759acb"/>
+  <rect x="7" y="380" width="629" height="99" fill="#142748"/>
+  <rect x="7" y="380" width="626" height="96" fill="url(#steel)"/>
+
+  <!-- The D-pad: five round buttons in a cross. The animation covers one of them with the amber button in buttons/dpad-button.svg. -->
+  <g fill="url(#dpad-button)">
+    <circle cx="194" cy="398" r="13"/>
+    <circle cx="164" cy="428" r="13"/>
+    <circle cx="194" cy="428" r="13"/>
+    <circle cx="224" cy="428" r="13"/>
+    <circle cx="194" cy="458" r="13"/>
+  </g>
+
+  <!-- Panel buttons. They end just short of the display to their right and span its height. -->
+  <g fill="#7696bf">
+    <rect x="256" y="388" width="128" height="27"/>
+    <rect x="256" y="416" width="128" height="27"/>
+    <rect x="256" y="444" width="128" height="27"/>
+  </g>
+  <g fill="#1d3265">
+    <rect x="258" y="390" width="126" height="25"/>
+    <rect x="258" y="418" width="126" height="25"/>
+    <rect x="258" y="446" width="126" height="25"/>
+  </g>
+  <g fill="#42669d">
+    <rect x="258" y="390" width="124" height="23"/>
+    <rect x="258" y="418" width="124" height="23"/>
+    <rect x="258" y="446" width="124" height="23"/>
+  </g>
+
+  <!-- Lower-right display. The animation covers it with the minimap or types the trace waypoint onto it. -->
+  <rect x="394" y="388" width="231" height="83" fill="#7a9ac8"/>
+  <rect x="397" y="391" width="228" height="80" fill="#192f5c"/>
+  <rect x="397" y="391" width="225" height="77" fill="#23384d"/>
+</svg>

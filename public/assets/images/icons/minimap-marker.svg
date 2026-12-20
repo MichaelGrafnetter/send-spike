@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="10" height="10" viewBox="0 0 10 10">
+  <title>Minimap marker</title>
+  <!-- The dot and ring that mark Severnaya on the minimap. The animation centers it on the place it marks. -->
+  <circle cx="5" cy="5" r="4" fill="none" stroke="#f49a8b"/>
+  <circle cx="5" cy="5" r="2" fill="#ed625d"/>
+</svg>

@@ -1,0 +1,149 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <title>Folding video phone, open in a V</title>
+  <defs>
+    <linearGradient id="paper" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#e6ecd9"/>
+      <stop offset="1" stop-color="#cdd8c6"/>
+    </linearGradient>
+    <!-- The body's upper side: navy in the lid's shadow at the hinge, violet towards the far end. -->
+    <linearGradient id="deck" x1=".25" y1="0" x2=".75" y2="1">
+      <stop stop-color="#1d1b4a"/>
+      <stop offset=".24" stop-color="#37357f"/>
+      <stop offset=".55" stop-color="#4d4bb0"/>
+      <stop offset="1" stop-color="#6b69cb"/>
+    </linearGradient>
+    <!-- The body's side wall, brightest where it turns the near corner. -->
+    <linearGradient id="wall" gradientUnits="userSpaceOnUse" x1="8" y1="0" x2="56" y2="0">
+      <stop stop-color="#25234f"/>
+      <stop offset=".18" stop-color="#5a58aa"/>
+      <stop offset=".45" stop-color="#9a97dc"/>
+      <stop offset=".6" stop-color="#b6b3ee"/>
+      <stop offset=".76" stop-color="#8f8cd4"/>
+      <stop offset="1" stop-color="#6a67b8"/>
+    </linearGradient>
+    <linearGradient id="lidShadow" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#0c0b28" stop-opacity=".8"/>
+      <stop offset="1" stop-color="#0c0b28" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="glass" cx=".38" cy=".3" r=".8">
+      <stop stop-color="#f6f9ea"/>
+      <stop offset=".6" stop-color="#d6e2cf"/>
+      <stop offset="1" stop-color="#a6bdb2"/>
+    </radialGradient>
+    <linearGradient id="key" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#dcdafc"/>
+      <stop offset="1" stop-color="#a09ce2"/>
+    </linearGradient>
+    <!-- The lid's inner side: maroon along its left edge, orange where the light catches it. -->
+    <linearGradient id="lid" gradientUnits="userSpaceOnUse" x1="14" y1="10" x2="37" y2="17">
+      <stop stop-color="#70373a"/>
+      <stop offset=".55" stop-color="#a55530"/>
+      <stop offset="1" stop-color="#d27d31"/>
+    </linearGradient>
+    <!-- Perforations of the speaker grille, skewed to lie in the lid's plane. -->
+    <pattern id="mesh" width="1.6" height="1.6" patternUnits="userSpaceOnUse" patternTransform="matrix(.85 -.22 .55 -.64 0 0)">
+      <circle cx=".8" cy=".8" r=".4" fill="#532a2b"/>
+    </pattern>
+    <filter id="blur" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="1.3"/>
+    </filter>
+    <!-- The body's side wall: the slab's outline dropped by the body's thickness, joined to the upper side between its leftmost and rightmost points. -->
+    <clipPath id="side">
+      <use href="#slab" y="3.8"/>
+      <path d="M8.2 29.9 55.3 46.6v3.8L8.2 33.7Z"/>
+    </clipPath>
+    <!-- The halves of the picture below the line through those two points, for the wall's lower edge and for its seam. They hide the far side of each dropped outline. -->
+    <clipPath id="underEdge">
+      <path d="M0 30.8 64 53.5V64H0Z"/>
+    </clipPath>
+    <clipPath id="underSeam">
+      <path d="M0 28.9 64 51.6V64H0Z"/>
+    </clipPath>
+    <clipPath id="screen">
+      <circle cx="12" cy="11.8" r="6.5"/>
+    </clipPath>
+    <!-- The body seen from above, 24 wide and 38 long with the hinge along its top edge, laid into the picture's slanted ground plane. -->
+    <rect id="slab" width="24" height="38" rx="4.5" transform="matrix(.958 -.25 .75 .645 6 29)"/>
+  </defs>
+  <path fill="url(#paper)" d="M0 0h64v64H0z"/>
+  <!-- The shadow the phone throws on the ground. -->
+  <use href="#slab" x="2.5" y="6.5" fill="#62746c" opacity=".4" filter="url(#blur)"/>
+
+  <!-- The side wall is painted as a plain rectangle cut to its shape, so that its gradient runs across the picture and not along the slanted slab. -->
+  <path fill="url(#wall)" clip-path="url(#side)" d="M0 24h64v40H0z"/>
+  <g fill="none" stroke="#201d4d" stroke-width=".7" stroke-linecap="round">
+    <g clip-path="url(#underEdge)"><use href="#slab" y="3.8"/></g>
+    <path d="M8.2 29.9v3.8M55.3 46.6v3.8"/>
+  </g>
+  <!-- The seam between the two shells, a volume rocker on the long side and a socket in the far end. -->
+  <g clip-path="url(#underSeam)"><use href="#slab" y="1.9" fill="none" stroke="#4b4990" stroke-width=".35"/></g>
+  <path fill="#6f6cbe" stroke="#35337a" stroke-width=".3" stroke-linejoin="round" d="M15 37.8 19.5 41.7v1.5L15 39.3Z"/>
+  <path fill="#26245a" d="M43.6 52.5 48.4 51.25v1.2L43.6 53.7Z"/>
+
+  <!-- Everything on the body's upper side, drawn flat and slanted together with the slab. -->
+  <g transform="matrix(.958 -.25 .75 .645 6 29)">
+    <rect width="24" height="38" rx="4.5" fill="url(#deck)" stroke="#201d4d" stroke-width=".7"/>
+    <rect x="1.1" y="1.1" width="21.8" height="35.8" rx="3.6" fill="none" stroke="#908ee2" stroke-width=".45" opacity=".7"/>
+    <rect width="24" height="10" rx="4.5" fill="url(#lidShadow)"/>
+    <!-- The round display in its dark bezel, with a ring of tick marks around it. -->
+    <circle cx="12" cy="11.8" r="8.1" fill="#191742" stroke="#7775cc" stroke-width=".4"/>
+    <circle cx="12" cy="11.8" r="7.3" fill="none" stroke="#7472c6" stroke-width=".8" stroke-dasharray=".35 1.561"/>
+    <circle cx="12" cy="11.8" r="6.5" fill="url(#glass)" stroke="#0f0e30" stroke-width=".5"/>
+    <g clip-path="url(#screen)" fill="none">
+      <path stroke="#b4c7ba" stroke-width=".3" d="M5 7.8h14M5 9.8h14M5 11.8h14M5 13.8h14M5 15.8h14"/>
+      <circle cx="12" cy="11.8" r="4.6" stroke="#9bb2a8" stroke-width=".3"/>
+      <path stroke="#fff" stroke-width=".7" stroke-linecap="round" opacity=".85" d="M7.1 10A5.2 5.2 0 0 1 12.9 6.7"/>
+    </g>
+    <!-- The microphone grille between the display and the keys. -->
+    <rect x="3.4" y="20.9" width="17.2" height="2.2" rx="1.1" fill="#9a97e4" stroke="#2a2866" stroke-width=".3"/>
+    <path stroke="#2a2866" stroke-width=".45" stroke-linecap="round" d="M5.6 22h1.6m1.2 0h1.6m1.2 0h1.6m1.2 0h1.6m1.2 0h1.6"/>
+    <!-- Three raised keys in a sunken panel. -->
+    <rect x="2.6" y="24.4" width="18.8" height="8.8" rx="1.9" fill="#1b1946" stroke="#100f33" stroke-width=".4"/>
+    <path fill="none" stroke="#6f6dc4" stroke-width=".3" opacity=".7" d="M4.5 33.2h15q1.9 0 1.9-1.9v-5"/>
+    <g fill="#4a4794">
+      <rect x="4.1" y="26.5" width="4.6" height="5.2" rx="1.1"/>
+      <rect x="9.7" y="26.5" width="4.6" height="5.2" rx="1.1"/>
+      <rect x="15.3" y="26.5" width="4.6" height="5.2" rx="1.1"/>
+    </g>
+    <g fill="url(#key)" stroke="#eceaff" stroke-width=".25">
+      <rect x="4.1" y="25.8" width="4.6" height="5.2" rx="1.1"/>
+      <rect x="9.7" y="25.8" width="4.6" height="5.2" rx="1.1"/>
+      <rect x="15.3" y="25.8" width="4.6" height="5.2" rx="1.1"/>
+    </g>
+    <g fill="#5a57a6">
+      <circle cx="6.4" cy="28.4" r=".7"/>
+      <circle cx="12" cy="28.4" r=".7"/>
+      <circle cx="17.6" cy="28.4" r=".7"/>
+    </g>
+    <!-- Three pinholes below the keys. -->
+    <g fill="#1b1946">
+      <circle cx="10.2" cy="35.4" r=".45"/>
+      <circle cx="12" cy="35.4" r=".45"/>
+      <circle cx="13.8" cy="35.4" r=".45"/>
+    </g>
+  </g>
+
+  <!-- The lid, leaning over the body. Its outer shell shows as a dark rim behind the top and left edges. -->
+  <g stroke-linejoin="round" stroke-linecap="round">
+    <path fill="#4f2b2c" stroke="#4f2b2c" stroke-width="1.1" transform="translate(-.6 -1.1)"
+          d="M7.8 27.2 23.9 8.6Q25.6 6.6 28.2 6.3L40.6 4.9Q43.2 4.6 41.5 6.6L28.2 21.9Z"/>
+    <path fill="url(#lid)" stroke="#55302d" stroke-width=".6"
+          d="M7.8 27.2 23.9 8.6Q25.6 6.6 28.2 6.3L40.6 4.9Q43.2 4.6 41.5 6.6L28.2 21.9Z"/>
+    <!-- The light catching the lid's right edge. -->
+    <path fill="none" stroke="#f4cb7c" stroke-width=".6" opacity=".8" d="M28.9 20.3 40.9 6.5"/>
+    <!-- The speaker grille and, above it, three earpiece slots. -->
+    <path fill="#8a4630" stroke="#55302d" stroke-width=".5" d="M12.7 23.7 20 15.3 34.3 12.6 27.9 20.1Z"/>
+    <path fill="url(#mesh)" d="M12.7 23.7 20 15.3 34.3 12.6 27.9 20.1Z"/>
+    <path fill="none" stroke="#dd9a58" stroke-width=".3" opacity=".8" d="M27.9 20.1 34.3 12.6"/>
+    <path fill="none" stroke="#472628" stroke-width=".7" d="M25.9 12.5 31.8 11.5M27 11.2 32.9 10.2M28.2 9.8 34 9"/>
+  </g>
+
+  <!-- The hinge barrel: the body's two knuckles with the lid's copper one between them. -->
+  <path stroke="#1a1844" stroke-width="3.4" stroke-linecap="round" d="M8.8 28 27.4 23.2"/>
+  <path stroke="#6e3d34" stroke-width="3.4" d="M14.4 26.55 21.8 24.65"/>
+  <path fill="none" stroke="#0f0e2c" stroke-width=".35" d="M13.95 24.9 14.8 28.2M21.4 23 22.25 26.3"/>
+  <g fill="none" stroke-width=".5" stroke-linecap="round">
+    <path stroke="#6260b6" d="M9.5 26.9 13.6 25.85M22.15 23.65 26.4 22.2"/>
+    <path stroke="#cb8754" d="M14.9 25.5 20.85 23.95"/>
+  </g>
+</svg>
