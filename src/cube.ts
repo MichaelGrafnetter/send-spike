@@ -83,7 +83,9 @@ function placeFace(index: number): { tilt: number; turn: number } {
 /** Builds the cube from six textured squares in a small 3D view. */
 function makeCube3D(pixi3d: Pixi3D, textures: readonly Texture[]): CubeBody {
   const { Container3D, FlatMaterial, Mesh3D, PlaneGeometry } = pixi3d;
-  const icon = makeIcon3D(pixi3d, "Rotating icon cube", unitSize);
+  const icon = makeIcon3D(pixi3d, "Rotating icon cube");
+  icon.view.camera.useOrthographic(icon.view.width / 2 / unitSize);
+  icon.view.camera.position.z = 5;
 
   // Three nested nodes, all centered on the cube. The outer one holds the lean. Inside it the cube spins left and
   // right about its own upright axis, and inside that it rolls up and down about its own side-to-side axis.

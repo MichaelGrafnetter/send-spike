@@ -6,6 +6,7 @@ import { loadCubeFaces, makeCube } from "./cube";
 import { smoothstep } from "./easing";
 import { fbiReplyDuration, loadFbiArt, makeFbi, type Fbi } from "./fbi";
 import { loadLabelFonts } from "./label";
+import { loadGlobe } from "./globe";
 import { loadLockScreen, lockScreenDuration, makeLockScreen, slideDuration } from "./orbit-screen";
 import { atlanticPanEnd, loadTraceMap, makeTrace, traceEnd, type Trace } from "./map";
 import { DPadState, loadMonitor, makeMonitor } from "./trace-screen";
@@ -211,10 +212,10 @@ async function start(): Promise<void> {
   // The fonts come last because they have no result: once loaded, the text finds them by name.
   // The monitor draws its labels only once, so their font has to be there before it is built.
   const [
-    monitorArt, cubeFaces, spike, alertPanel, promptArt, lockScreenArt, fbiArt, traceMap,
+    monitorArt, cubeFaces, spike, alertPanel, promptArt, lockScreenArt, globe, fbiArt, traceMap,
   ] = await Promise.all([
     loadMonitor(), loadCubeFaces(), loadSpike(pixi3d), loadAlertPanel(), loadPromptArt(),
-    loadLockScreen(), loadFbiArt(), loadTraceMap(), loadTerminalFont(), loadLabelFonts(),
+    loadLockScreen(), loadGlobe(draws3D ? pixi3d : undefined, slideDuration), loadFbiArt(), loadTraceMap(), loadTerminalFont(), loadLabelFonts(),
   ]);
   const monitor = makeMonitor(monitorArt);
   const cube = makeCube(pixi3d, cubeFaces, desktopDuration);
@@ -231,7 +232,7 @@ async function start(): Promise<void> {
   desktop.addChild(monitor.view, cube.view, spike.view, trace.view, prompt.view, fbi.view, chevron.view);
   // The lock screen is another computer's, to the left of this one. For a dinosaur the loop starts on it,
   // lasts that much longer, and ends as it slides back in.
-  const lockScreen = makeLockScreen(lockScreenArt, lockScreenDuration + desktopDuration);
+  const lockScreen = makeLockScreen(lockScreenArt, globe, lockScreenDuration + desktopDuration);
   const scanlines = new Graphics({ label: "CRT scanlines" });
   for (let y = 2; y < height; y += 3) scanlines.rect(0, y, width, 1).fill("#000c13");
   scanlines.alpha = .23;

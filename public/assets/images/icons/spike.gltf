@@ -2,7 +2,7 @@
   "asset": { "version": "2.0", "generator": "Send Spike" },
   "scene": 0,
   "scenes": [
-    { "name": "Trace spike", "nodes": [9] }
+    { "name": "Trace spike", "nodes": [9, 12] }
   ],
   "nodes": [
     { "name": "Orb", "mesh": 0 },
@@ -16,7 +16,11 @@
     { "name": "Spike 8", "mesh": 1, "translation": [0.259808, -0.259808, 0.259808], "rotation": [0.627963, 0, -0.627963, 0.459701], "scale": [0.58, 1.13, 0.58] },
     { "name": "Roll axis tilt", "rotation": [0, 0, 0.38268343236509, 0.92387953251129], "children": [10] },
     { "name": "Roll", "children": [11] },
-    { "name": "Orb orientation", "rotation": [0.19711924656487, 0.12218953929213, 0.024769045848696, 0.97241977226351], "children": [0, 1, 2, 3, 4, 5, 6, 7, 8] }
+    { "name": "Orb orientation", "rotation": [0.19711924656487, 0.12218953929213, 0.024769045848696, 0.97241977226351], "children": [0, 1, 2, 3, 4, 5, 6, 7, 8] },
+    { "name": "Trace spike camera", "camera": 0, "translation": [0, 0, 5] }
+  ],
+  "cameras": [
+    { "name": "Trace spike camera", "type": "orthographic", "orthographic": { "xmag": 2.2857142857142856, "ymag": 2.2857142857142856, "znear": 0.1, "zfar": 1000 } }
   ],
   "meshes": [
     { "name": "Orb", "primitives": [{ "attributes": { "POSITION": 0, "NORMAL": 1, "TEXCOORD_0": 6 }, "indices": 2, "material": 0 }] },

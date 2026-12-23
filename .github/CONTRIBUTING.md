@@ -21,7 +21,7 @@ Run `npm run watch` in another terminal to rebuild the script and stylesheet as 
 | To change | Start here |
 | --- | --- |
 | Scene timing, transitions, or playback | [send-spike.ts](../src/send-spike.ts) |
-| The orbit tracker and lock screen | [orbit-screen.ts](../src/orbit-screen.ts) |
+| The orbit tracker and lock screen | [orbit-screen.ts](../src/orbit-screen.ts) and [globe.ts](../src/globe.ts) |
 | The trace monitor, prompt, or map | [trace-screen.ts](../src/trace-screen.ts), [trace-prompt.ts](../src/trace-prompt.ts), and [map.ts](../src/map.ts) |
 | Page layout or playback controls | [index.html](../public/index.html) and [send-spike.css](../src/send-spike.css) |
 | Screen artwork, button icons, and fonts | [Images](../public/assets/images) and [font sources and licenses](../src/fonts) |
@@ -35,6 +35,7 @@ The full build bundles the TypeScript and CSS, converts fonts to WOFF2, and runs
 | Generated asset | Source |
 | --- | --- |
 | 2D fallback for the animated spike | [spike.gltf](../public/assets/images/icons/spike.gltf) and [spike.ts](../src/spike.ts) |
+| 2D fallback for the animated globe | [globe.gltf](../public/assets/images/desktop/globe.gltf) and [globe.ts](../src/globe.ts) |
 | Social link preview | [trace-london.svg](./images/trace-london.svg) |
 | Favicon and touch icon | [spiked-ball.svg](../public/assets/images/cube/spiked-ball.svg) |
 

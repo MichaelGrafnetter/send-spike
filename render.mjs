@@ -9,7 +9,10 @@ import { readFile, writeFile } from "node:fs/promises";
 import { build } from "esbuild";
 import { chromium } from "playwright-core";
 
-const gifPath = "public/assets/images/icons/spike-frames.gif";
+const framePaths = {
+  spike: "public/assets/images/icons/spike-frames.gif",
+  globe: "public/assets/images/desktop/globe-frames.gif",
+};
 // The snapshot of the animation that the README shows, and the link preview that is drawn from it.
 const snapshotPath = ".github/images/trace-london.svg";
 const previewPath = "public/assets/images/social-preview.png";
@@ -30,14 +33,14 @@ const icons = [
 ];
 
 /**
- * Draws the 3D spike frame by frame and writes the frames into the web root as a GIF.
+ * Draws the spike and globe from their 3D meshes into the two fallback GIFs.
  * @param {import("playwright-core").Browser} browser The browser to draw with. It needs WebGL 2.
  */
-async function renderSpikeFrames(browser) {
+async function renderFallbackFrames(browser) {
   // Bundle the page script from src with PixiJS, PixiJS 3D, and the GIF encoder from node_modules,
   // and keep the result in memory.
   const { outputFiles: [script] } = await build({
-    entryPoints: ["src/spikeframes.ts"], bundle: true, format: "esm", write: false, logLevel: "warning",
+    entryPoints: ["src/fallbackframes.ts"], bundle: true, format: "esm", write: false, logLevel: "warning",
   });
   const page = await browser.newPage();
   // The page has a made-up address, and every request it makes is answered here: an empty page,
@@ -45,13 +48,16 @@ async function renderSpikeFrames(browser) {
   await page.route("**/*", route => {
     const { pathname } = new URL(route.request().url());
     if (pathname === "/") return route.fulfill({ contentType: "text/html", body: "" });
-    if (pathname === "/spikeframes.js") return route.fulfill({ contentType: "text/javascript", body: script.text });
+    if (pathname === "/fallbackframes.js") return route.fulfill({ contentType: "text/javascript", body: script.text });
     return route.fulfill({ path: `public${pathname}` });
   });
   await page.goto("http://localhost/");
-  const gif = await page.evaluate(async () => (await import("/spikeframes.js")).renderSpikeFrames());
-  await writeFile(gifPath, Buffer.from(gif, "base64"));
-  console.log(`Wrote ${gifPath}`);
+  for (const [object, path] of Object.entries(framePaths)) {
+    const gif = await page.evaluate(async object => (await import("/fallbackframes.js")).renderFrames(object), object);
+    await writeFile(path, Buffer.from(gif, "base64"));
+    console.log(`Wrote ${path}`);
+  }
+  await page.close();
 }
 
 /**
@@ -117,7 +123,7 @@ const browser = executablePath
     throw new Error("Found neither Chrome nor Edge. Pass the path of a Chromium-based browser: npm run build -- /usr/bin/chromium");
   });
 try {
-  await renderSpikeFrames(browser);
+  await renderFallbackFrames(browser);
   await renderSocialPreview(browser);
   // The SVG favicon comes first, because one of the PNG icons is drawn from it.
   await writeFavicon();

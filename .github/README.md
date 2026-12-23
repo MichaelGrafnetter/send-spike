@@ -23,7 +23,8 @@ Press <kbd>Space</kbd> to play or pause.
 
 When you return to the browser tab, the animation restarts if it was playing.
 
-Some viewers may find the earlier scene featuring Natalya’s computer mildly inappropriate. To reveal it, click the **Dinosaur** button and choose **Continue**.
+Some viewers may find the earlier scene featuring Natalya’s computer mildly inappropriate and is therefore hidden by default.
+To reveal it, click the **Dinosaur** button and choose **Continue**.
 
 ![Window with M's words to James Bond, “I think you're a sexist, misogynist dinosaur. A relic of the Cold War.”, above a Continue and a Cancel button](./images/dinosaur-dialog.svg)
 
@@ -63,9 +64,9 @@ See [CONTRIBUTING.md](./CONTRIBUTING.md) for how the project is laid out and how
 
 *GoldenEye* was produced by [Eon Productions](https://www.eon.co.uk/) and released by Metro-Goldwyn-Mayer through United Artists. The film, its characters, and its on-screen designs belong to their respective owners, including Danjaq, LLC and [Metro-Goldwyn-Mayer Studios Inc.](https://www.mgm.com/) Boris Grishenko is played by [Alan Cumming](https://en.wikipedia.org/wiki/Alan_Cumming). The portrait in the command prompt is the film's own caricature of him, taken from its on-screen computer interface.
 
-Send Spike is a non-commercial, free and open source fan project. It is not affiliated with or endorsed by the film's producers, studios, or cast. We believe in good faith that this recreation constitutes fair use, and no copyright infringement is intended. If you hold rights to this material and have concerns, please [open an issue](https://github.com/MichaelGrafnetter/send-spike/issues).
-
 The hand-drawn Starfleet insignia is reproduced only because it appears in the film's interface. *Star Trek* and related marks and logos are trademarks of CBS Studios Inc. This project is not affiliated with or endorsed by CBS Studios Inc. or Paramount.
+
+Send Spike is a non-commercial, free and open source fan project. It is not affiliated with or endorsed by the film's producers, studios, or cast. We believe in good faith that this recreation constitutes fair use, and no copyright infringement is intended. If you hold rights to this material and have concerns, please [open an issue](https://github.com/MichaelGrafnetter/send-spike/issues).
 
 ## Disclaimer
 

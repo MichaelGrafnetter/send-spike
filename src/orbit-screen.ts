@@ -7,16 +7,17 @@ import { BulgePinchFilter } from "pixi-filters/bulge-pinch";
 import { loadTexture } from "./assets";
 import { makeChevron } from "./chevron";
 import { smoothstep } from "./easing";
+import type { Globe } from "./globe";
 import { label, labelFont, labelStretch } from "./label";
-import { Container, Graphics, Sprite, type Texture } from "./pixi";
+import { AlphaFilter, Container, Graphics, Sprite, type Texture } from "./pixi";
 import { loadPortrait, portraitPosition } from "./trace-prompt";
 import { charactersPerSecond, glyphWidth, makeTerminalLine, typedCount } from "./terminal";
 
 /**
- * The artwork of the lock screen: the backdrop with its green lines, the tracker's earth that lies over it at first,
+ * The artwork of the lock screen: the backdrop with its green lines,
  * the frame of the prompt, Boris's portrait, and the pin-up cut out on a transparent background.
  */
-export type LockScreenArt = { screen: Texture; tracker: Texture; frame: Texture; portrait: Texture; pinUp: Texture };
+export type LockScreenArt = { screen: Texture; frame: Texture; portrait: Texture; pinUp: Texture };
 /** The lock screen's scene node, and the function that draws it and says in words what it shows. */
 export type LockScreen = { view: Container; show(position: number): string };
 
@@ -24,12 +25,16 @@ export type LockScreen = { view: Container; show(position: number): string };
 const question = "Enter Password";
 /** The password. Unlike the password of the search program, it is typed in the clear. */
 const password = "Knockers";
+/** Extra time the opening coordinates hold while the globe turns. */
+const coordinateHold = 1;
 /** Seconds into the loop at which the pin-up's head starts to come up. Until then the tracker stands alone. */
-const headAt = 1.5;
-/** How long the head takes to fade in, in seconds. The tracker fades away in the same time. */
-const headFadeDuration = .6;
+const headAt = 1.5 + coordinateHold + 2;
+/** How long the head crossfades with the globe, tracker frames, and captions, in seconds. */
+const trackerCrossfadeDuration = 2;
+/** Last moment for which the fallback needs an Earth frame. */
+export const trackerDuration = headAt + trackerCrossfadeDuration;
 /** Seconds into the loop at which the head starts to move to its place, and how long the move takes. */
-const moveAt = headAt + headFadeDuration, moveDuration = 1.2;
+const moveAt = trackerDuration, moveDuration = 1.2;
 /** Seconds into the loop at which the body starts to show, and how long it takes to be uncovered down to the knees. */
 const uncoverAt = moveAt + moveDuration, uncoverDuration = 1;
 /**
@@ -118,10 +123,17 @@ const textX = 177, questionTop = 32, passwordTop = 70;
  */
 const pinUpPosition = { x: 330, y: 40 }, pinUpScale = .273;
 /**
- * The middle of the head and the reveal line under the chin, in pixels of the restored image.
+ * The middle of the head in pixels of the restored image.
  * The head starts at headStart at headScale times its settled size.
  */
-const head = { x: 560, y: 214, bottom: 420 }, headScale = 1.8, headStart = { x: 278, y: 137 };
+const head = { x: 560, y: 214 }, headScale = 2.25, headStart = { x: 168, y: 166 };
+/** The lower edge of the head mask follows the hair and jaw around the neck, in texture pixels. */
+const headOutline = [
+  [495, 420], [506, 415], [512, 399], [526, 407], [544, 414], [560, 415],
+  [581, 410], [603, 401], [624, 387], [641, 372], [650, 380], [663, 387], [680, 394], [700, 420],
+] as const;
+/** The lowest and highest points of the mask edge before the body is revealed. */
+const headBottom = 420, revealTop = 372;
 /** How narrow the frame of the prompt is when it comes up, as a share of its full width. */
 const squeezedWidth = .12;
 /** The centers of the cups in the restored image, in texture pixels. */
@@ -131,11 +143,11 @@ const bulgeRadius = 50, bulgeStrength = .48;
 
 /** Loads the artwork that makeLockScreen expects. */
 export async function loadLockScreen(): Promise<LockScreenArt> {
-  const [screen, tracker, frame, portrait, pinUp] = await Promise.all([
-    loadTexture("images/desktop/orbit-screen.svg"), loadTexture("images/desktop/orbit-tracker.svg"),
+  const [screen, frame, portrait, pinUp] = await Promise.all([
+    loadTexture("images/desktop/orbit-screen.svg"),
     loadTexture("images/desktop/orbit-prompt.svg"), loadPortrait(), loadTexture("images/icons/pin-up.png"),
   ]);
-  return { screen, tracker, frame, portrait, pinUp };
+  return { screen, frame, portrait, pinUp };
 }
 
 /**
@@ -145,7 +157,7 @@ export async function loadLockScreen(): Promise<LockScreenArt> {
  * The chevron completes a whole number of blinks in a loop of the given duration, so it blinks on evenly
  * from the lock screen that slides back in at the end of the loop to the one that the loop starts with.
  */
-export function makeLockScreen(art: LockScreenArt, loopDuration: number): LockScreen {
+export function makeLockScreen(art: LockScreenArt, globe: Globe, loopDuration: number): LockScreen {
   const view = new Container({ label: "Lock screen", visible: false });
   // The backdrop and its labels are drawn once. The coordinate readings update separately.
   const backdrop = new Container({ label: "Backdrop" });
@@ -173,10 +185,8 @@ export function makeLockScreen(art: LockScreenArt, loopDuration: number): LockSc
   const { x: framesX, y: framesY, width: framesWidth, height: framesHeight, fill: framesFill } = trackerFrames;
   const sheet = new Graphics({ label: "Tracker frames cover" })
     .rect(framesX, framesY, framesWidth, framesHeight).fill(framesFill);
-  // The tracker lies over the backdrop and adds the rest: the earth with its orbits, and the texts.
-  // It fades as a whole, so it is drawn once too.
+  // The labels sit in front of the orbit scene and can be drawn once.
   const tracker = new Container({ label: "Satellite tracker" });
-  tracker.addChild(new Sprite(art.tracker));
   label(tracker, countdown.text, countdown.x, countdown.y, countdown.size, countdownFill, labelFont,
     { ...headingStyle, stretch: countdown.stretch }).anchor.x = 0;
   label(tracker, notice.text, notice.center, notice.y, headingSize, headingFill, labelFont,
@@ -186,6 +196,12 @@ export function makeLockScreen(art: LockScreenArt, loopDuration: number): LockSc
       { ...headingStyle, stretch: labelWidth }).anchor.x = 0;
   }
   tracker.cacheAsTexture(true);
+  globe.view.position.set(182, 172);
+  const orbitalDisplay = new Container({ label: "Earth and satellite orbits" });
+  orbitalDisplay.addChild(globe.view);
+  // View3D needs a filter to fade its output. The canvas fallback inherits alpha from its parent.
+  const trackerFade = globe.view instanceof Sprite ? undefined : new AlphaFilter();
+  if (trackerFade) orbitalDisplay.filters = [trackerFade];
 
   // The figure holds the pin-up and turns about the middle of her head, so the head shrinks in place as it moves.
   const figure = new Container({ label: "Pin-up figure", pivot: { x: head.x, y: head.y } });
@@ -200,17 +216,24 @@ export function makeLockScreen(art: LockScreenArt, loopDuration: number): LockSc
     return filter;
   });
   pinUp.filters = bulges;
-  // The cover is a mask that shows the figure from its top edge down to a row, like a black sheet drawn off downwards.
+  // The mask keeps the head visible while a straight reveal line moves down over the body.
   const cover = new Graphics({ label: "Pin-up cover" });
   figure.addChild(pinUp, cover);
   figure.mask = cover;
   let uncoveredRows: number | undefined;
 
-  /** Redraws the cover so that it shows the given number of rows of the figure. */
+  /** Shows the head silhouette and all rows above the descending reveal line. */
   function uncover(rows: number): void {
     if (rows === uncoveredRows) return;
     uncoveredRows = rows;
-    cover.clear().rect(0, 0, art.pinUp.width, rows).fill("white");
+    const { width } = art.pinUp;
+    cover.clear();
+    if (rows >= headBottom) {
+      cover.rect(0, 0, width, rows).fill("white");
+    } else {
+      const outline = headOutline.flatMap(([x, y]) => [x, Math.max(rows, y)]);
+      cover.poly([0, 0, 0, headBottom, ...outline, width, headBottom, width, 0]).fill("white");
+    }
   }
 
   // The frame of the prompt stretches on its own. Its contents come up once it has its full width.
@@ -225,7 +248,7 @@ export function makeLockScreen(art: LockScreenArt, loopDuration: number): LockSc
   contents.addChild(chevron.view);
   const typed = makeTerminalLine(contents, textX + glyphWidth * wide, passwordTop, promptFill, wide);
   prompt.addChild(frame, contents);
-  view.addChild(backdrop, coordinates, sheet, tracker, figure, prompt);
+  view.addChild(backdrop, coordinates, sheet, orbitalDisplay, tracker, figure, prompt);
 
   return {
     view,
@@ -237,7 +260,7 @@ export function makeLockScreen(art: LockScreenArt, loopDuration: number): LockSc
       const time = position < lockScreenDuration + slideDuration ? position : 0;
       let readings = coordinateFrames[0];
       for (const frame of coordinateFrames) {
-        if (time < frame.at) break;
+        if (time < frame.at + coordinateHold) break;
         readings = frame;
       }
       if (readings !== shownCoordinates) {
@@ -246,13 +269,24 @@ export function makeLockScreen(art: LockScreenArt, loopDuration: number): LockSc
           readings[key].forEach((value, row) => lines[row](value));
         }
       }
-      // The head fades in over the tracker, which fades away behind it: the sheet comes up over its frames
-      // on the backdrop, and the earth and the texts go.
-      const headOpacity = smoothstep((time - headAt) / headFadeDuration);
+      // The entire tracker fades out as the head fades in.
+      const headOpacity = smoothstep((time - headAt) / trackerCrossfadeDuration);
+      const trackerOpacity = 1 - headOpacity;
       sheet.alpha = headOpacity;
       sheet.visible = headOpacity > 0;
-      tracker.alpha = 1 - headOpacity;
-      tracker.visible = headOpacity < 1;
+      if (trackerFade) {
+        trackerFade.alpha = trackerOpacity;
+        trackerFade.enabled = headOpacity > 0;
+      } else {
+        orbitalDisplay.alpha = trackerOpacity;
+      }
+      orbitalDisplay.visible = trackerOpacity > 0;
+      tracker.alpha = trackerOpacity;
+      tracker.visible = tracker.alpha > 0;
+      if (orbitalDisplay.visible) {
+        // Negative time on the returning slide leads continuously into frame zero.
+        globe.show(position < lockScreenDuration ? position : position - loopDuration);
+      }
       figure.alpha = headOpacity;
       figure.visible = headOpacity > 0;
       // The head then moves to its place and shrinks to its size. Whole pixels keep the figure sharp once it is there.
@@ -264,7 +298,7 @@ export function makeLockScreen(art: LockScreenArt, loopDuration: number): LockSc
       );
       // The body is uncovered at a steady pace, from under the chin down to the knees.
       const uncovered = Math.max(0, Math.min(1, (time - uncoverAt) / uncoverDuration));
-      uncover(Math.round(head.bottom + (art.pinUp.height - head.bottom) * uncovered));
+      uncover(Math.round(revealTop + (art.pinUp.height - revealTop) * uncovered));
       // The frame of the prompt fades in squeezed against its left edge and stretches to the right.
       frame.alpha = smoothstep((time - frameAt) / frameFadeDuration);
       frame.scale.x = squeezedWidth + (1 - squeezedWidth) * smoothstep((time - frameAt) / stretchDuration);

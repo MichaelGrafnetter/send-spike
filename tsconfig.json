@@ -12,5 +12,5 @@
     "noEmit": true,
     "types": []
   },
-  "files": ["src/send-spike.ts", "src/spikeframes.ts", "src/gifenc.d.ts"]
+  "files": ["src/send-spike.ts", "src/fallbackframes.ts", "src/gifenc.d.ts"]
 }

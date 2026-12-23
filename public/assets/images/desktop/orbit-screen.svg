@@ -2,7 +2,7 @@
   <title>Lock screen</title>
   <!-- Backdrop of the lock screen, after the film's password screen. The animation adds the labels,
        the coordinates, the prompt, and the pin-up. It opens as a satellite tracker, with the earth
-       of orbit-tracker.svg on the left, and covers the tracker's frames when the pin-up comes. -->
+       and its orbits on the left, and covers the tracker's frames when the pin-up comes. -->
   <rect width="640" height="480" fill="#0b0b0e"/>
   <g fill="#1c7355">
     <!-- The line that separates the pin-up from the rest ends at the top edge of the lower panel. -->

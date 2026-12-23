@@ -1,24 +1,27 @@
-// The page script that draws the spike frames for npm run render. render.mjs bundles it and runs it in a headless browser.
-// It draws the 3D spike frame by frame into the GIF that the animation shows where PixiJS 3D cannot run.
+// Draws fallback frames from the live meshes for render.mjs.
 import { GIFEncoder, applyPalette, quantize } from "gifenc";
+import { globeFrames, makeGlobe3D } from "./globe";
+import { slideDuration, trackerDuration } from "./orbit-screen";
 import { Application } from "./pixi";
 import { loadPixi3D } from "./pixi3d";
 import { loadSpikeModel, makeSpike3D, spikeFrames } from "./spike";
 
-/** Draws every frame of the spike and returns a GIF that holds them all, as base64 text. */
-export async function renderSpikeFrames(): Promise<string> {
-  const { perSecond, size } = spikeFrames;
+/** Draws the visible part of the Earth's turn or one cycle of the spike for the canvas renderer. */
+export async function renderFrames(object: "spike" | "globe"): Promise<string> {
+  const { perSecond, size } = object === "spike" ? spikeFrames : globeFrames;
   const pixi3d = await loadPixi3D();
-  if (!pixi3d) throw new Error("This browser has no WebGL 2 to draw the spike with.");
-  // The stage is one transparent frame, with the spike in its middle.
+  if (!pixi3d) throw new Error("The fallback frame renderer requires WebGL 2.");
   const app = new Application();
   await app.init({
     width: size, height: size, autoStart: false, antialias: false, backgroundAlpha: 0, preference: "webgl",
   });
-  const spike = makeSpike3D(pixi3d, await loadSpikeModel());
-  const count = Math.round(spike.duration * perSecond);
-  spike.view.position.set(size / 2);
-  app.stage.addChild(spike.view);
+  const start = object === "globe" ? -slideDuration : 0;
+  const scene = object === "spike"
+    ? makeSpike3D(pixi3d, await loadSpikeModel())
+    : { ...await makeGlobe3D(pixi3d), duration: trackerDuration - start };
+  const count = object === "spike" ? Math.round(scene.duration * perSecond) : Math.ceil(scene.duration * perSecond);
+  scene.view.position.set(size / 2);
+  app.stage.addChild(scene.view);
 
   // The frames are collected below one another on a tall canvas, so that their pixels follow one another too.
   const strip = document.createElement("canvas");
@@ -27,7 +30,7 @@ export async function renderSpikeFrames(): Promise<string> {
   const pen = strip.getContext("2d");
   if (!pen) throw new Error("This browser has no 2D canvas to collect the frames on.");
   for (let i = 0; i < count; i++) {
-    spike.show(i / perSecond);
+    scene.show(start + i / perSecond);
     app.render();
     // The freshly drawn frame is copied at once, before the browser clears the stage for the next one.
     pen.drawImage(app.canvas, 0, i * size);

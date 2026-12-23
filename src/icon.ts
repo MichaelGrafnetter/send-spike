@@ -16,16 +16,12 @@ const viewX = 72, viewY = 428;
 const viewSize = 96;
 
 /**
- * Creates a 3D view with a camera that looks straight at the middle of its scene, without perspective.
+ * Creates the icon viewport and its fade filter.
  * @param pixi3d - The loaded PixiJS 3D library.
  * @param label - The name of the view in the scene graph.
- * @param unitSize - How many screen pixels one unit of the 3D scene takes.
  */
-export function makeIcon3D(pixi3d: Pixi3D, label: string, unitSize: number): Icon & { view: View3D } {
+export function makeIcon3D(pixi3d: Pixi3D, label: string): Icon & { view: View3D } {
   const view = new pixi3d.View3D({ label, width: viewSize, height: viewSize, anchor: .5, x: viewX, y: viewY });
-  // An orthographic camera is sized by half the width that it shows, in units of the scene.
-  view.camera.useOrthographic(viewSize / 2 / unitSize);
-  view.camera.position.z = 5;
   // A 3D view ignores its own alpha, so a filter fades its finished picture instead.
   const fader = new AlphaFilter();
   view.filters = [fader];

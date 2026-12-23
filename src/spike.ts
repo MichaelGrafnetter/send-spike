@@ -12,8 +12,6 @@ export type Spike = Icon & { show(time: number): void };
 
 /** The glTF clip that holds the orb's roll and the wave of retracting spikes. */
 const clipName = "Roll and retract";
-/** The orb has a radius of 1 unit, and one unit takes this many pixels on screen. */
-const unitSize = 21;
 
 /**
  * The frames in assets/images/icons/spike-frames.gif, which npm run render draws with makeSpike3D.
@@ -41,12 +39,13 @@ export async function loadSpike(pixi3d: Pixi3D | undefined): Promise<Spike> {
 /** Builds the blue iron orb with its brass spikes in a small 3D view, lit from the upper left. */
 export function makeSpike3D(pixi3d: Pixi3D, source: Scene3DSource): Spike & { duration: number } {
   const { DirectionalLight, Model3D } = pixi3d;
-  const icon = makeIcon3D(pixi3d, "Rotating trace spike", unitSize);
+  const icon = makeIcon3D(pixi3d, "Rotating trace spike");
   icon.view.environment = { skyColor: 0xdfe8ff, groundColor: 0x30364a, intensity: .55 };
   // A light shines along its own -Z axis, away from the viewer. Turning it this way aims it down and to the right.
   icon.view.root.addChild(new DirectionalLight({ intensity: 3.2, rotation: { x: -.6, y: -.6, z: 0 } }));
 
   const model = new Model3D({ source, parent: icon.view.root, autoUpdate: false });
+  icon.view.camera = model.cameras[0];
   const motion = model.player?.getState(clipName);
   if (!motion) throw new Error(`The spike model has no "${clipName}" animation.`);
   const { duration } = motion.animation;

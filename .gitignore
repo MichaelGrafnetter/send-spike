@@ -8,8 +8,9 @@ node_modules/
 # Fonts compressed to WOFF2 by npm run build from src/fonts, with a copy of their licenses
 /public/assets/fonts/
 
-# Frames of the trace spike drawn by npm run build, for browsers without WebGL 2
+# Generated GIF fallback frames for the trace spike and globe
 /public/assets/images/icons/spike-frames.gif
+/public/assets/images/desktop/globe-frames.gif
 
 # Link preview drawn by npm run build from the snapshot in the README
 /public/assets/images/social-preview.png
